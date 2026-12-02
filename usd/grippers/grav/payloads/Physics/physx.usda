@@ -1,0 +1,113 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "grav"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "grav" (
+    prepend apiSchemas = ["PhysxArticulationAPI"]
+)
+{
+    bool physxArticulation:enabledSelfCollisions = 0
+    int physxArticulation:solverPositionIterationCount = 32
+    int physxArticulation:solverVelocityIterationCount = 16
+
+    over "Physics"
+    {
+        over "left_outer_knuckle_joint" (
+            prepend apiSchemas = ["PhysxMimicJointAPI:rotX", "PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+            float physxMimicJoint:rotX:dampingRatio = 1
+            float physxMimicJoint:rotX:gearing = -9.404
+            float physxMimicJoint:rotX:naturalFrequency = 100
+            float physxMimicJoint:rotX:offset = 0.155
+            rel physxMimicJoint:rotX:referenceJoint = </grav/Physics/finger_width_joint>
+            uniform token physxMimicJoint:rotX:referenceJointAxis = "rotX"
+        }
+
+        over "left_inner_knuckle_joint" (
+            prepend apiSchemas = ["PhysxMimicJointAPI:rotX", "PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+            float physxMimicJoint:rotX:dampingRatio = 1
+            float physxMimicJoint:rotX:gearing = -9.404
+            float physxMimicJoint:rotX:naturalFrequency = 100
+            float physxMimicJoint:rotX:offset = 0.155
+            rel physxMimicJoint:rotX:referenceJoint = </grav/Physics/finger_width_joint>
+            uniform token physxMimicJoint:rotX:referenceJointAxis = "rotX"
+        }
+
+        over "left_inner_finger_joint" (
+            prepend apiSchemas = ["PhysxMimicJointAPI:rotX", "PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+            float physxMimicJoint:rotX:dampingRatio = 1
+            float physxMimicJoint:rotX:gearing = 9.404
+            float physxMimicJoint:rotX:naturalFrequency = 100
+            float physxMimicJoint:rotX:offset = -0.155
+            rel physxMimicJoint:rotX:referenceJoint = </grav/Physics/finger_width_joint>
+            uniform token physxMimicJoint:rotX:referenceJointAxis = "rotX"
+        }
+
+        over "right_outer_knuckle_joint" (
+            prepend apiSchemas = ["PhysxMimicJointAPI:rotX", "PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+            float physxMimicJoint:rotX:dampingRatio = 1
+            float physxMimicJoint:rotX:gearing = -9.404
+            float physxMimicJoint:rotX:naturalFrequency = 100
+            float physxMimicJoint:rotX:offset = 0.155
+            rel physxMimicJoint:rotX:referenceJoint = </grav/Physics/finger_width_joint>
+            uniform token physxMimicJoint:rotX:referenceJointAxis = "rotX"
+        }
+
+        over "right_inner_knuckle_joint" (
+            prepend apiSchemas = ["PhysxMimicJointAPI:rotX", "PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+            float physxMimicJoint:rotX:dampingRatio = 1
+            float physxMimicJoint:rotX:gearing = -9.404
+            float physxMimicJoint:rotX:naturalFrequency = 100
+            float physxMimicJoint:rotX:offset = 0.155
+            rel physxMimicJoint:rotX:referenceJoint = </grav/Physics/finger_width_joint>
+            uniform token physxMimicJoint:rotX:referenceJointAxis = "rotX"
+        }
+
+        over "right_inner_finger_joint" (
+            prepend apiSchemas = ["PhysxMimicJointAPI:rotX", "PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+            float physxMimicJoint:rotX:dampingRatio = 1
+            float physxMimicJoint:rotX:gearing = 9.404
+            float physxMimicJoint:rotX:naturalFrequency = 100
+            float physxMimicJoint:rotX:offset = -0.155
+            rel physxMimicJoint:rotX:referenceJoint = </grav/Physics/finger_width_joint>
+            uniform token physxMimicJoint:rotX:referenceJointAxis = "rotX"
+        }
+
+        over "finger_width_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.88435215
+            float physxJoint:jointFriction = 0
+            float physxJoint:maxJointVelocity = 11.459156
+        }
+    }
+}
+

@@ -1,0 +1,67 @@
+#usda 1.0
+(
+    defaultPrim = "rizon_10s"
+    subLayers = [
+        @./physics.usda@
+    ]
+)
+
+over "rizon_10s" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+
+    over "Physics"
+    {
+        over "joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.7699999809265137
+        }
+
+        over "joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.7699999809265137
+        }
+
+        over "joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.774930000305176
+        }
+
+        over "joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.774930000305176
+        }
+
+        over "joint5" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "joint6" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "joint7" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+    }
+}
+

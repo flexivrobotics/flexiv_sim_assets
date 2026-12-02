@@ -1,0 +1,635 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<robot name="AICO2-4U">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <link name="world">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="system_mount_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <parent link="world"/>
+    <child link="body_base_link"/>
+  </joint>
+  <joint name="body_joint1" type="revolute">
+    <origin xyz="0 0 0.835" rpy="0 0 0"/>
+    <parent link="body_base_link"/>
+    <child link="body_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="413" velocity="1" acceleration="4" jerk="32"/>
+  </joint>
+  <joint name="body_joint2" type="revolute">
+    <origin xyz="0 0 0.091" rpy="0 0 0"/>
+    <parent link="body_link1"/>
+    <child link="body_link2"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.5708" effort="1032" velocity="1" acceleration="4" jerk="32"/>
+  </joint>
+  <link name="body_base_link">
+    <inertial>
+      <origin xyz="-0.0022456 -1.6447E-05 0.25247" rpy="0 0 0"/>
+      <mass value="267.34"/>
+      <inertia ixx="10.41" ixy="-0.011382" ixz="0.029158" iyy="18.054" iyz="0.00033803" izz="27.68"/>
+    </inertial>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/AICO2-4U/visual/base_link.obj"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision name="convex_mesh">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/AICO2-4U/collision/base_link.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="body_link1">
+    <inertial>
+      <origin xyz="-0.0062059 -4.2543E-08 -0.14383" rpy="0 0 0"/>
+      <mass value="72.405"/>
+      <inertia ixx="2.8162" ixy="4.8031E-07" ixz="0.018359" iyy="2.4661" iyz="6.2025E-07" izz="1.8658"/>
+    </inertial>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/AICO2-4U/visual/link1.obj"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision name="convex_mesh">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/AICO2-4U/collision/link1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="body_link2">
+    <inertial>
+      <origin xyz="-0.060344 4.7802E-06 0.18799" rpy="0 0 0"/>
+      <mass value="52.478"/>
+      <inertia ixx="1.3899" ixy="-1.9561E-06" ixz="-0.065439" iyy="0.88809" iyz="-3.1751E-05" izz="0.98855"/>
+    </inertial>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/AICO2-4U/visual/link2.obj"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision name="convex_mesh">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/AICO2-4U/collision/link2.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_arm_joint1" type="revolute">
+    <parent link="body_link2"/>
+    <child link="left_arm_link1"/>
+    <origin rpy="0.7854 8.659576466511354e-17 3.141592653589793" xyz="0.0 0.1721017523782184 0.30360134978924164"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="123" lower="-2.8798" upper="2.8798" velocity="2.0944" acceleration="8.3776" jerk="67.0208"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.7925" soft_upper_limit="2.7925"/>
+  </joint>
+  <joint name="left_arm_joint2" type="revolute">
+    <parent link="left_arm_link1"/>
+    <child link="left_arm_link2"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.03 0.21"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="123" lower="-2.3562" upper="2.3562" velocity="2.0944" acceleration="8.3776" jerk="67.0208"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.2689" soft_upper_limit="2.2689"/>
+  </joint>
+  <joint name="left_arm_joint3" type="revolute">
+    <parent link="left_arm_link2"/>
+    <child link="left_arm_link3"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.035 0.205"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="64" lower="-3.0543" upper="3.0543" velocity="2.4435" acceleration="9.774" jerk="78.192"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9671" soft_upper_limit="2.9671"/>
+  </joint>
+  <joint name="left_arm_joint4" type="revolute">
+    <parent link="left_arm_link3"/>
+    <child link="left_arm_link4"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="-0.02 -0.03 0.19"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="64" lower="-1.9548" upper="2.7751" velocity="2.4435" acceleration="9.774" jerk="78.192"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.8675" soft_upper_limit="2.6878"/>
+  </joint>
+  <joint name="left_arm_joint5" type="revolute">
+    <parent link="left_arm_link4"/>
+    <child link="left_arm_link5"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="-0.02 0.025 0.195"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="39" lower="-3.0543" upper="3.0543" velocity="4.8869" acceleration="19.5476" jerk="156.3808"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9671" soft_upper_limit="2.9671"/>
+  </joint>
+  <joint name="left_arm_joint6" type="revolute">
+    <parent link="left_arm_link5"/>
+    <child link="left_arm_link6"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.03 0.19"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="39" lower="-1.4835" upper="4.6251" velocity="4.8869" acceleration="19.5476" jerk="156.3808"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.3963" soft_upper_limit="4.5379"/>
+  </joint>
+  <joint name="left_arm_joint7" type="revolute">
+    <parent link="left_arm_link6"/>
+    <child link="left_arm_link7"/>
+    <origin rpy="0.0 -1.5707963267948966 0.0" xyz="-0.015 0.073 0.11"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="39" lower="-3.0543" upper="3.0543" velocity="4.8869" acceleration="19.5476" jerk="156.3808"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9671" soft_upper_limit="2.9671"/>
+  </joint>
+  <joint name="left_arm_link7_to_flange" type="fixed">
+    <parent link="left_arm_link7"/>
+    <child link="left_arm_flange"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="0.0 0.0 0.081"/>
+  </joint>
+  <joint name="left_arm_link7_to_removable_shell" type="fixed">
+    <parent link="left_arm_link7"/>
+    <child link="left_arm_link7_removable_shell"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="0.0 0.0 0.065"/>
+  </joint>
+  <link name="left_arm_link1">
+    <inertial>
+      <mass value="3.85"/>
+      <origin rpy="0 0 0" xyz="0.0002 0.004 0.1451"/>
+      <inertia ixx="0.0308" ixy="0.0" ixz="-0.0001" iyy="0.0307" iyz="0.0012" izz="0.0077"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link1.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 -0.0025"/>
+      <geometry>
+        <cylinder radius="0.062" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link2">
+    <inertial>
+      <mass value="2.904"/>
+      <origin rpy="0 0 0" xyz="0.0 0.0356 0.0946"/>
+      <inertia ixx="0.0255" ixy="0.0" ixz="0.0001" iyy="0.0263" iyz="-0.0001" izz="0.0039"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link2.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="1.5707963 0 0" xyz="0 -0.0025 0"/>
+      <geometry>
+        <cylinder radius="0.062" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link2.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link3">
+    <inertial>
+      <mass value="2.381"/>
+      <origin rpy="0 0 0" xyz="-0.0123 -0.0021 0.1368"/>
+      <inertia ixx="0.0144" ixy="0.0001" ixz="-0.0015" iyy="0.0139" iyz="-0.0006" izz="0.0039"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link3.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 -0.0025"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link3.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link4">
+    <inertial>
+      <mass value="2.381"/>
+      <origin rpy="0 0 0" xyz="-0.0129 0.0309 0.1047"/>
+      <inertia ixx="0.0184" ixy="0.0001" ixz="-0.0016" iyy="0.0188" iyz="-0.0012" izz="0.0029"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link4.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="1.5707963 0 0" xyz="0 -0.0025 0"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link4.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link5">
+    <inertial>
+      <mass value="2.336"/>
+      <origin rpy="0 0 0" xyz="0.0003 0.0024 0.1365"/>
+      <inertia ixx="0.0144" ixy="0.0" ixz="0.0" iyy="0.0136" iyz="0.0006" izz="0.0036"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link5.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 -0.0025"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link5.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link6">
+    <inertial>
+      <mass value="2.251"/>
+      <origin rpy="0 0 0" xyz="0.0193 0.0595 0.0726"/>
+      <inertia ixx="0.0085" ixy="0.0004" ixz="0.0012" iyy="0.0089" iyz="0.0018" izz="0.0041"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link6.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="1.5707963 0 0" xyz="0 -0.0025 0"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link6.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link7">
+    <inertial>
+      <mass value="0.6746"/>
+      <origin rpy="0 0 0" xyz="0.0003 0.0009 0.018"/>
+      <inertia ixx="0.000682" ixy="0.0" ixz="-2e-06" iyy="0.00068" iyz="-4e-06" izz="0.000777"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link7.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 -0.0025"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link7.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_link7_removable_shell">
+    <inertial>
+      <mass value="0.0994"/>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0073"/>
+      <inertia ixx="6.3e-05" ixy="0.0" ixz="0.0" iyy="6.5e-05" iyz="0.0" izz="0.000123"/>
+    </inertial>
+  </link>
+  <link name="left_arm_flange">
+    <inertial>
+      <mass value="0"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <material name="rizon_blue">
+    <color rgba="0. 0. 1. 0.5"/>
+  </material>
+  <material name="rizon_light_grey">
+    <color rgba="0.9 0.9 0.9 1"/>
+  </material>
+  <material name="rizon_dark_grey">
+    <color rgba="0.2 0.2 0.2 1"/>
+  </material>
+  <material name="rizon_white">
+    <color rgba="1 1 1 1"/>
+  </material>
+  <material name="ring_white">
+    <color rgba="0.969921 0.969921 0.969921 1"/>
+  </material>
+  <joint name="right_arm_joint1" type="revolute">
+    <parent link="body_link2"/>
+    <child link="right_arm_link1"/>
+    <origin rpy="2.356192653589793 -8.659576466511354e-17 3.141592653589793" xyz="0.0 -0.1721017523782184 0.30360134978924164"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="123" lower="-2.8798" upper="2.8798" velocity="2.0944" acceleration="8.3776" jerk="67.0208"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.7925" soft_upper_limit="2.7925"/>
+  </joint>
+  <joint name="right_arm_joint2" type="revolute">
+    <parent link="right_arm_link1"/>
+    <child link="right_arm_link2"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="0.0 0.03 -0.21"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="123" lower="-2.3562" upper="2.3562" velocity="2.0944" acceleration="8.3776" jerk="67.0208"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.2689" soft_upper_limit="2.2689"/>
+  </joint>
+  <joint name="right_arm_joint3" type="revolute">
+    <parent link="right_arm_link2"/>
+    <child link="right_arm_link3"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="0.0 -0.035 -0.205"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="64" lower="-3.0543" upper="3.0543" velocity="2.4435" acceleration="9.774" jerk="78.192"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9671" soft_upper_limit="2.9671"/>
+  </joint>
+  <joint name="right_arm_joint4" type="revolute">
+    <parent link="right_arm_link3"/>
+    <child link="right_arm_link4"/>
+    <origin rpy="0.0 0.0 0.0" xyz="-0.02 -0.03 -0.19"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="64" lower="-1.9548" upper="2.7751" velocity="2.4435" acceleration="9.774" jerk="78.192"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.8675" soft_upper_limit="2.6878"/>
+  </joint>
+  <joint name="right_arm_joint5" type="revolute">
+    <parent link="right_arm_link4"/>
+    <child link="right_arm_link5"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.02 -0.025 -0.195"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="39" lower="-3.0543" upper="3.0543" velocity="4.8869" acceleration="19.5476" jerk="156.3808"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9671" soft_upper_limit="2.9671"/>
+  </joint>
+  <joint name="right_arm_joint6" type="revolute">
+    <parent link="right_arm_link5"/>
+    <child link="right_arm_link6"/>
+    <origin rpy="0.0 0.0 3.141592653589793" xyz="0.0 0.03 -0.19"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="39" lower="-1.4835" upper="4.6251" velocity="4.8869" acceleration="19.5476" jerk="156.3808"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.3963" soft_upper_limit="4.5379"/>
+  </joint>
+  <joint name="right_arm_joint7" type="revolute">
+    <parent link="right_arm_link6"/>
+    <child link="right_arm_link7"/>
+    <origin rpy="0.0 -1.5707963267948966 0.0" xyz="0.015 -0.073 -0.11"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="39" lower="-3.0543" upper="3.0543" velocity="4.8869" acceleration="19.5476" jerk="156.3808"/>
+    <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.9671" soft_upper_limit="2.9671"/>
+  </joint>
+  <joint name="right_arm_link7_to_flange" type="fixed">
+    <parent link="right_arm_link7"/>
+    <child link="right_arm_flange"/>
+    <origin rpy="3.141592653589793 0.0 0.0" xyz="0.0 0.0 -0.081"/>
+  </joint>
+  <joint name="right_arm_link7_to_removable_shell" type="fixed">
+    <parent link="right_arm_link7"/>
+    <child link="right_arm_link7_removable_shell"/>
+    <origin rpy="3.141592653589793 0.0 0.0" xyz="0.0 0.0 -0.065"/>
+  </joint>
+  <link name="right_arm_link1">
+    <inertial>
+      <mass value="3.673"/>
+      <origin rpy="0 0 0" xyz="-0.0001 0.006 -0.1489"/>
+      <inertia ixx="0.0276" ixy="0.0" ixz="0.0" iyy="0.0272" iyz="-0.0017" izz="0.0077"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link1.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 0.0025"/>
+      <geometry>
+        <cylinder radius="0.062" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link2">
+    <inertial>
+      <mass value="2.734"/>
+      <origin rpy="0 0 0" xyz="0.0002 -0.0362 -0.0979"/>
+      <inertia ixx="0.0234" ixy="0.0" ixz="0.0" iyy="0.0243" iyz="-0.0003" izz="0.0036"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link2.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="1.5707963 0 0" xyz="0 0.0025 0"/>
+      <geometry>
+        <cylinder radius="0.062" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link2.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link3">
+    <inertial>
+      <mass value="2.397"/>
+      <origin rpy="0 0 0" xyz="-0.0117 -0.0028 -0.1334"/>
+      <inertia ixx="0.0141" ixy="0.0001" ixz="0.0014" iyy="0.0137" iyz="0.0007" izz="0.0038"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link3r.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 0.0025"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link3r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link4">
+    <inertial>
+      <mass value="2.397"/>
+      <origin rpy="0 0 0" xyz="0.0126 -0.0312 -0.1013"/>
+      <inertia ixx="0.0184" ixy="0.0001" ixz="-0.0016" iyy="0.0188" iyz="-0.0012" izz="0.003"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link4r.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="1.5707963 0 0" xyz="0 0.0025 0"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link4r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link5">
+    <inertial>
+      <mass value="2.363"/>
+      <origin rpy="0 0 0" xyz="0.0002 0.0032 -0.1328"/>
+      <inertia ixx="0.014" ixy="0.0" ixz="0.0" iyy="0.0134" iyz="-0.0007" izz="0.0036"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link5.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 0.0025"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link5.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link6">
+    <inertial>
+      <mass value="2.178"/>
+      <origin rpy="0 0 0" xyz="-0.0171 -0.0587 -0.0692"/>
+      <inertia ixx="0.0085" ixy="0.0004" ixz="0.0011" iyy="0.0088" iyz="0.0019" izz="0.0039"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link6r.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="1.5707963 0 0" xyz="0 0.0025 0"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="0 3.141592653589793 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link6r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link7">
+    <inertial>
+      <mass value="0.6946"/>
+      <origin rpy="0 0 0" xyz="0.0001 0.0003 -0.0185"/>
+      <inertia ixx="0.000585" ixy="0.0" ixz="1e-06" iyy="0.000683" iyz="2e-06" izz="0.000777"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/visual/link7.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 0.0025"/>
+      <geometry>
+        <cylinder radius="0.051" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Rizon-4/collision/link7.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_link7_removable_shell">
+    <inertial>
+      <mass value="0.0994"/>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0073"/>
+      <inertia ixx="6.3e-05" ixy="0.0" ixz="0.0" iyy="6.5e-05" iyz="0.0" izz="0.000123"/>
+    </inertial>
+  </link>
+  <link name="right_arm_flange">
+    <inertial>
+      <mass value="0"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+</robot>

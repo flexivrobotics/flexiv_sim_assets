@@ -1,0 +1,200 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "base" (
+        prepend references = @./geometries.usd@</Geometries/base>
+    )
+    {
+        over "base" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base/VisualMaterials/flexiv_black>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "flexiv_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/flexiv_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "outer_bar" (
+        prepend references = @./geometries.usd@</Geometries/outer_bar>
+    )
+    {
+        over "outer_bar" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/outer_bar/VisualMaterials/flexiv_black>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "flexiv_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/flexiv_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "finger_mount" (
+        prepend references = @./geometries.usd@</Geometries/finger_mount>
+    )
+    {
+        over "finger_mount" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/finger_mount/VisualMaterials/flexiv_black>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "flexiv_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/flexiv_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh1" (
+        prepend references = @./geometries.usd@</Geometries/mesh1>
+    )
+    {
+        over "mesh1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh1/VisualMaterials/mat1>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat1" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat1>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh2" (
+        prepend references = @./geometries.usd@</Geometries/mesh2>
+    )
+    {
+        over "mesh2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh2/VisualMaterials/mat2>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat2" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat2>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh3" (
+        prepend references = @./geometries.usd@</Geometries/mesh3>
+    )
+    {
+        over "mesh3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh3/VisualMaterials/mat3>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "finger_tip_1" (
+        prepend references = @./geometries.usd@</Geometries/finger_tip_1>
+    )
+    {
+        over "finger_tip_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "mesh" (
+        prepend references = @./geometries.usd@</Geometries/mesh>
+    )
+    {
+        over "mesh" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh/VisualMaterials/flexiv_black>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "flexiv_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/flexiv_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_1" (
+        prepend references = @./geometries.usd@</Geometries/base_1>
+    )
+    {
+        over "base_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+

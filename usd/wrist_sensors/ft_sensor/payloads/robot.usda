@@ -1,0 +1,81 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "ft_sensor"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "ft_sensor" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </ft_sensor/Physics/root_joint>,
+        </ft_sensor/Physics/ft_sensor_base_link_to_link7_proximal>,
+        </ft_sensor/Physics/link7_ft_sensor>,
+        </ft_sensor/Physics/link7_distal_to_flange>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </ft_sensor/Geometry/ft_sensor_base_link>,
+        </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal>,
+        </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal/link7_distal>,
+        </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal/link7_distal/flange>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "Geometry"
+    {
+        over "ft_sensor_base_link" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "link7_proximal" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "link7_distal" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "flange" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "root_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "ft_sensor_base_link_to_link7_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link7_ft_sensor" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "link7_distal_to_flange" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

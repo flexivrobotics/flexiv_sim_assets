@@ -1,0 +1,329 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "grav"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "grav" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+        )
+        {
+            double[] newton:inertia = [0.003, 0.003, 0.001, 0, 0, 0]
+            point3f physics:centerOfMass = (0, 0, 0.057)
+            float3 physics:diagonalInertia = (0.001, 0.003, 0.003)
+            float physics:mass = 1.186
+            quatf physics:principalAxes = (-0.5, 0.5, 0.5, 0.5)
+
+            over "left_outer_bar" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                point3f physics:centerOfMass = (0, 0, 0.029)
+                float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                float physics:mass = 0.0001
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                over "left_finger_mount" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                    float physics:mass = 0.0001
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "left_finger_tip" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0, 0, 0, 0, 0, 0]
+                        point3f physics:centerOfMass = (0, 0, 0)
+                        float3 physics:diagonalInertia = (0, 0, 0)
+                        float physics:mass = 0.001
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+                    }
+                }
+            }
+
+            over "left_inner_bar" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                point3f physics:centerOfMass = (0, 0, 0.029)
+                float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                float physics:mass = 0.0001
+                quatf physics:principalAxes = (1, 0, 0, 0)
+            }
+
+            over "right_outer_bar" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                point3f physics:centerOfMass = (0, 0, 0.029)
+                float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                float physics:mass = 0.0001
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                over "right_finger_mount" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                    float physics:mass = 0.0001
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "right_finger_tip" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0, 0, 0, 0, 0, 0]
+                        point3f physics:centerOfMass = (0, 0, 0)
+                        float3 physics:diagonalInertia = (0, 0, 0)
+                        float physics:mass = 0.001
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+                    }
+                }
+            }
+
+            over "right_inner_bar" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                point3f physics:centerOfMass = (0, 0, 0.029)
+                float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                float physics:mass = 0.0001
+                quatf physics:principalAxes = (1, 0, 0, 0)
+            }
+
+            over "unused_finger_width_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                float physics:mass = 0.0001
+                quatf physics:principalAxes = (1, 0, 0, 0)
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "left_outer_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "NewtonJointAPI", "NewtonMimicAPI"]
+        )
+        {
+            float newton:mimicCoef0 = -8.880846
+            float newton:mimicCoef1 = 9.404
+            rel newton:mimicJoint = </grav/Physics/finger_width_joint>
+            float newton:velocityLimit = 114.59156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/left_outer_bar>
+            point3f physics:localPos0 = (0, -0.0325, 0.0825)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -8.880846
+            float physics:upperLimit = 45.000107
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_inner_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "NewtonJointAPI", "NewtonMimicAPI"]
+        )
+        {
+            rel newton:mimicJoint = </grav/Physics/left_outer_knuckle_joint>
+            float newton:velocityLimit = 114.59156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/left_inner_bar>
+            point3f physics:localPos0 = (0, -0.0165, 0.0995)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -8.880846
+            float physics:upperLimit = 45.000107
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "left_inner_finger_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "NewtonJointAPI", "NewtonMimicAPI"]
+        )
+        {
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </grav/Physics/left_outer_knuckle_joint>
+            float newton:velocityLimit = 114.59156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link/left_outer_bar>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/left_outer_bar/left_finger_mount>
+            point3f physics:localPos0 = (0, 0, 0.058)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -45.000107
+            float physics:upperLimit = 8.880846
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_outer_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "NewtonJointAPI", "NewtonMimicAPI"]
+        )
+        {
+            rel newton:mimicJoint = </grav/Physics/left_outer_knuckle_joint>
+            float newton:velocityLimit = 114.59156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/right_outer_bar>
+            point3f physics:localPos0 = (0, 0.0325, 0.0825)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -8.880846
+            float physics:upperLimit = 45.000107
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_inner_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "NewtonJointAPI", "NewtonMimicAPI"]
+        )
+        {
+            rel newton:mimicJoint = </grav/Physics/left_outer_knuckle_joint>
+            float newton:velocityLimit = 114.59156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/right_inner_bar>
+            point3f physics:localPos0 = (0, 0.0165, 0.0995)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -8.880846
+            float physics:upperLimit = 45.000107
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_inner_finger_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "NewtonJointAPI", "NewtonMimicAPI"]
+        )
+        {
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </grav/Physics/left_outer_knuckle_joint>
+            float newton:velocityLimit = 114.59156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link/right_outer_bar>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/right_outer_bar/right_finger_mount>
+            point3f physics:localPos0 = (0, 0, 0.058)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -45.000107
+            float physics:upperLimit = 8.880846
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "finger_width_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular", "NewtonJointAPI"]
+        )
+        {
+            float drive:angular:physics:damping = 6.981317
+            float drive:angular:physics:maxForce = 80
+            float drive:angular:physics:stiffness = 279.2527
+            float drive:angular:physics:targetPosition = 0.9453804
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 11.459156
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/unused_finger_width_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 5.729578
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsFixedJoint "root_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </grav>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "left_inner_finger_pad_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link/left_outer_bar/left_finger_mount>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/left_outer_bar/left_finger_mount/left_finger_tip>
+            point3f physics:localPos0 = (0, 0.01, 0.0235)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_inner_finger_pad_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </grav/Geometry/base_link/right_outer_bar/right_finger_mount>
+            custom rel physics:body1
+            append rel physics:body1 = </grav/Geometry/base_link/right_outer_bar/right_finger_mount/right_finger_tip>
+            point3f physics:localPos0 = (0, 0.01, 0.0235)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI"]
+)
+{
+}
+

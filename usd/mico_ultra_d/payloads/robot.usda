@@ -1,0 +1,273 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "mico_ultra_d"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "mico_ultra_d" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </mico_ultra_d/Physics/system_mount_joint>,
+        </mico_ultra_d/Physics/body_joint1>,
+        </mico_ultra_d/Physics/body_joint2>,
+        </mico_ultra_d/Physics/left_arm_joint1>,
+        </mico_ultra_d/Physics/left_arm_joint2>,
+        </mico_ultra_d/Physics/left_arm_joint3>,
+        </mico_ultra_d/Physics/left_arm_joint4>,
+        </mico_ultra_d/Physics/left_arm_joint5>,
+        </mico_ultra_d/Physics/left_arm_joint6>,
+        </mico_ultra_d/Physics/left_arm_joint7>,
+        </mico_ultra_d/Physics/right_arm_joint1>,
+        </mico_ultra_d/Physics/right_arm_joint2>,
+        </mico_ultra_d/Physics/right_arm_joint3>,
+        </mico_ultra_d/Physics/right_arm_joint4>,
+        </mico_ultra_d/Physics/right_arm_joint5>,
+        </mico_ultra_d/Physics/right_arm_joint6>,
+        </mico_ultra_d/Physics/right_arm_joint7>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </mico_ultra_d/Geometry/world/body_base_link>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2/left_arm_link3>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_link7>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2/right_arm_link3>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_link7>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/body_neck_flange>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_link7/left_arm_flange>,
+        </mico_ultra_d/Geometry/world/body_base_link/body_link1/body_link2/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_link7/right_arm_flange>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "Geometry"
+    {
+        over "world"
+        {
+            over "body_base_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "body_link1" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "body_link2" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "left_arm_link1" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "left_arm_link2" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "left_arm_link3" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "left_arm_link4" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "left_arm_link5" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "left_arm_link6" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_arm_link7" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "left_arm_flange" (
+                                                        prepend apiSchemas = ["IsaacSiteAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        over "right_arm_link1" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "right_arm_link2" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "right_arm_link3" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "right_arm_link4" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "right_arm_link5" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "right_arm_link6" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_arm_link7" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "right_arm_flange" (
+                                                        prepend apiSchemas = ["IsaacSiteAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        over "body_neck_flange" (
+                            prepend apiSchemas = ["IsaacSiteAPI"]
+                        )
+                        {
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "system_mount_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "body_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "body_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

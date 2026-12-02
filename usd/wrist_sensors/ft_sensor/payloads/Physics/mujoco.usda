@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "ft_sensor"
+    subLayers = [
+        @./physics.usda@
+    ]
+)
+
+over "ft_sensor" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+}
+

@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "mico_head"
+    subLayers = [
+        @./physics.usda@
+    ]
+)
+
+over "mico_head" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+}
+

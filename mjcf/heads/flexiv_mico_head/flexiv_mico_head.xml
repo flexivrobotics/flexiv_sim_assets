@@ -1,0 +1,39 @@
+<mujoco model="flexiv_mico_head">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <compiler angle="radian" meshdir="assets" autolimits="true" inertiafromgeom="false" balanceinertia="true"/>
+  <option integrator="implicitfast"/>
+  <default>
+    <default class="flexiv_mico_head">
+      <site size="0.005" group="4"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" contype="0" conaffinity="1"/>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="material_0" rgba="0.28235 0.58824 0.7451 1"/>
+    <material name="material_1" rgba="0.79216 0.81961 0.92941 1"/>
+    <mesh name="MICO-Head_visual_neck_link_neck_link" file="MICO-Head/visual/neck_link/neck_link.obj"/>
+    <mesh name="MICO-Head_collision_neck_link" file="MICO-Head/collision/neck_link.stl"/>
+    <mesh name="MICO-Head_visual_head_link_head_link" file="MICO-Head/visual/head_link/head_link.obj"/>
+    <mesh name="MICO-Head_collision_head_link" file="MICO-Head/collision/head_link.stl"/>
+  </asset>
+  <worldbody>
+    <body name="base_link" childclass="flexiv_mico_head">
+      <body name="neck_link">
+        <inertial mass="0.8" pos="0.00086711 -0.00028073 0.046211" fullinertia="0.002 0.002 0.0001 0 0 0"/>
+        <geom class="visual" mesh="MICO-Head_visual_neck_link_neck_link" material="material_0"/>
+        <geom class="collision" mesh="MICO-Head_collision_neck_link"/>
+        <body name="head_link" pos="0 0 0.0726">
+          <inertial mass="2.6" pos="0.059677 1.0703e-06 0.017334" fullinertia="0.008 0.005 0.012 0 0 0"/>
+          <geom class="visual" mesh="MICO-Head_visual_head_link_head_link" material="material_1"/>
+          <geom class="collision" mesh="MICO-Head_collision_head_link"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator/>
+</mujoco>

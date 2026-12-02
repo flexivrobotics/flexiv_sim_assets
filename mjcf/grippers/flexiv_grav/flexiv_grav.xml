@@ -1,0 +1,121 @@
+<mujoco model="flexiv_grav">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <compiler angle="radian" meshdir="assets" autolimits="true" inertiafromgeom="false" balanceinertia="true"/>
+  <option integrator="implicitfast"/>
+  <default>
+    <default class="flexiv_grav">
+      <site size="0.005" group="4"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" contype="0" conaffinity="1"/>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="material_0" rgba="0.22 0.22 0.22 1"/>
+    <material name="material_1" rgba="0.223529411765 0.223529411765 0.223529411765 1" specular="0.111764705882"
+      shininess="0.59999999404"/>
+    <material name="material_2" rgba="0.898039215686 0.917647058824 0.929411764706 1" specular="0.457516339869"
+      shininess="0.6875"/>
+    <material name="material_3" rgba="0.556862745098 0.556862745098 0.556862745098 1" specular="0.278431372549"
+      shininess="0.59999999404"/>
+    <mesh name="Grav_visual_base_scaled0" file="Grav/visual/base.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_collision_base_scaled0" file="Grav/collision/base.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_visual_outer_bar_scaled0" file="Grav/visual/outer_bar.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_visual_finger_mount_scaled0" file="Grav/visual/finger_mount.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_visual_finger_tip_finger_tip_0_scaled0" file="Grav/visual/finger_tip/finger_tip_0.obj"
+      scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_visual_finger_tip_finger_tip_1_scaled0" file="Grav/visual/finger_tip/finger_tip_1.obj"
+      scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_visual_finger_tip_finger_tip_2_scaled0" file="Grav/visual/finger_tip/finger_tip_2.obj"
+      scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_collision_finger_tip_scaled0" file="Grav/collision/finger_tip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Grav_visual_inner_bar_scaled0" file="Grav/visual/inner_bar.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <body name="base_link" childclass="flexiv_grav">
+      <inertial mass="1.186" pos="0 0 0.057" fullinertia="0.003 0.003 0.001 0 0 0"/>
+      <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_base_scaled0"
+        material="material_0"/>
+      <geom class="collision" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_collision_base_scaled0"/>
+      <body name="tcp" pos="0 0 0.18"/>
+      <body name="left_outer_bar" pos="0 -0.0325 0.0825">
+        <inertial mass="0.0001" pos="0 0 0.029" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+        <joint name="left_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" armature="0.001"/>
+        <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_outer_bar_scaled0"
+          material="material_0"/>
+        <body name="left_finger_mount" pos="0 0 0.058">
+          <inertial mass="0.0001" pos="0 0 0" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+          <joint name="left_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.7854 0.155" armature="0.001"/>
+          <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_finger_mount_scaled0"
+            material="material_0"/>
+          <body name="left_finger_tip" pos="0 0.01 0.0235">
+            <geom class="visual" quat="0.707106781187 0 0 0.707106781187"
+              mesh="Grav_visual_finger_tip_finger_tip_0_scaled0" material="material_1"/>
+            <geom class="visual" quat="0.707106781187 0 0 0.707106781187"
+              mesh="Grav_visual_finger_tip_finger_tip_1_scaled0" material="material_2"/>
+            <geom class="visual" quat="0.707106781187 0 0 0.707106781187"
+              mesh="Grav_visual_finger_tip_finger_tip_2_scaled0" material="material_3"/>
+            <geom class="collision" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_collision_finger_tip_scaled0"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_inner_bar" pos="0 -0.0165 0.0995">
+        <inertial mass="0.0001" pos="0 0 0.029" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+        <joint name="left_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" armature="0.001"/>
+        <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_inner_bar_scaled0"
+          material="material_0"/>
+      </body>
+      <body name="right_outer_bar" pos="0 0.0325 0.0825" quat="6.12323399574e-17 0 0 1">
+        <inertial mass="0.0001" pos="0 0 0.029" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+        <joint name="right_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" armature="0.001"/>
+        <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_outer_bar_scaled0"
+          material="material_0"/>
+        <body name="right_finger_mount" pos="0 0 0.058">
+          <inertial mass="0.0001" pos="0 0 0" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+          <joint name="right_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.7854 0.155" armature="0.001"/>
+          <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_finger_mount_scaled0"
+            material="material_0"/>
+          <body name="right_finger_tip" pos="0 0.01 0.0235">
+            <geom class="visual" quat="0.707106781187 0 0 0.707106781187"
+              mesh="Grav_visual_finger_tip_finger_tip_0_scaled0" material="material_1"/>
+            <geom class="visual" quat="0.707106781187 0 0 0.707106781187"
+              mesh="Grav_visual_finger_tip_finger_tip_1_scaled0" material="material_2"/>
+            <geom class="visual" quat="0.707106781187 0 0 0.707106781187"
+              mesh="Grav_visual_finger_tip_finger_tip_2_scaled0" material="material_3"/>
+            <geom class="collision" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_collision_finger_tip_scaled0"/>
+          </body>
+        </body>
+      </body>
+      <body name="right_inner_bar" pos="0 0.0165 0.0995" quat="6.12323399574e-17 0 0 1">
+        <inertial mass="0.0001" pos="0 0 0.029" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+        <joint name="right_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" armature="0.001"/>
+        <geom class="visual" quat="0.707106781187 0 0 0.707106781187" mesh="Grav_visual_inner_bar_scaled0"
+          material="material_0"/>
+      </body>
+      <body name="unused_finger_width_link">
+        <inertial mass="0.0001" pos="0 0 0" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+        <joint name="finger_width_joint" type="hinge" axis="1 0 0" range="0 0.1" armature="0.88435216"
+          actuatorfrcrange="-80 80"/>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="left_outer_knuckle_joint" joint2="finger_width_joint" polycoef="-0.155 9.404 0 0 0"
+      solref="0.005 1"/>
+    <joint joint1="left_inner_finger_joint" joint2="left_outer_knuckle_joint" polycoef="0 -1 0 0 0" solref="0.005 1"/>
+    <joint joint1="left_inner_knuckle_joint" joint2="left_outer_knuckle_joint" polycoef="0 1 0 0 0" solref="0.005 1"/>
+    <joint joint1="right_outer_knuckle_joint" joint2="left_outer_knuckle_joint" polycoef="0 1 0 0 0" solref="0.005 1"/>
+    <joint joint1="right_inner_finger_joint" joint2="left_outer_knuckle_joint" polycoef="0 -1 0 0 0" solref="0.005 1"/>
+    <joint joint1="right_inner_knuckle_joint" joint2="left_outer_knuckle_joint" polycoef="0 1 0 0 0" solref="0.005 1"/>
+  </equality>
+  <actuator>
+    <position class="flexiv_grav" name="finger_width_joint" joint="finger_width_joint" kp="16000" kv="400"
+      ctrlrange="0 0.1" forcerange="-80 80"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0.0165" ctrl="0.0165"/>
+  </keyframe>
+</mujoco>

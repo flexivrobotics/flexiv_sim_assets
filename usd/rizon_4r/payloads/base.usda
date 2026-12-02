@@ -1,0 +1,437 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "rizon_4r"
+    doc = """Generated from Composed Stage of root layer rizon_4r/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "rizon_4r" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "rizon_4r"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.1055, -0.08249618, 0), (0.096, 0.164, 1.306), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.10655835, -0.082440466, -0.002399687), (0.09597231, 0.16435692, 1.3045777)]
+
+    def Scope "Materials"
+    {
+        def Material "ring_white" (
+            instanceable = true
+            prepend references = @./materials.usda@</Materials/ring_white>
+        )
+        {
+        }
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "base_link"
+        {
+            def Xform "shell" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/shell>
+            )
+            {
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "link1"
+            {
+                quatf xformOp:orient = (6.123234e-17, 6.123234e-17, 1, 6.123234e-17)
+                float3 xformOp:scale = (1, 1, 1)
+                matrix4d xformOp:transform = ( (-1, 1.2246468525851679e-16, -1.2246467991473532e-16, 0), (1.2246468525851679e-16, 1, 1.2246468525851679e-16, 0), (1.2246467991473532e-16, 1.2246468525851679e-16, -1, 0), (0, 0, 0.155, 1) )
+                double3 xformOp:translate = (0, 0, 0.155)
+                uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                def Xform "shell" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/shell_1>
+                )
+                {
+                    quatd xformOp:orient = (0, 0, 1, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Cylinder "ring" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.062, -0.062, -0.002), (0.062, 0.062, 0.002)]
+                    double height = 0.004
+                    rel material:binding = </rizon_4r/Materials/ring_white>
+                    double radius = 0.062
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0.0025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "link2"
+                {
+                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                    float3 xformOp:scale = (1, 1, 1)
+                    matrix4d xformOp:transform = ( (1, -5.3437814647272616e-24, 1.2246467991473535e-16, 0), (-5.3437814647272616e-24, -1, -1.2246468525851676e-16, 0), (1.2246467991473532e-16, 1.2246468525851679e-16, -1, 0), (-2.204364222433891e-17, 0.029999999999999975, 0.365, 1) )
+                    double3 xformOp:translate = (0, 0.03, -0.21)
+                    uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                    def Xform "shell" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/shell_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0, 1, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Cylinder "ring" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        float3[] extent = [(-0.062, -0.062, -0.002), (0.062, 0.062, 0.002)]
+                        double height = 0.004
+                        rel material:binding = </rizon_4r/Materials/ring_white>
+                        double radius = 0.062
+                        quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0.0025, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "link3"
+                    {
+                        quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                        float3 xformOp:scale = (1, 1, 1)
+                        matrix4d xformOp:transform = ( (-1, -1.2246467457095386e-16, -1.2246467991473537e-16, 0), (-1.2246467457095386e-16, 1, 1.2246468525851674e-16, 0), (1.2246467991473532e-16, 1.2246468525851679e-16, -1, 0), (-4.71489014198273e-17, 0.06499999999999995, 0.57, 1) )
+                        double3 xformOp:translate = (0, -0.035, -0.205)
+                        uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                        def Xform "shell" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/shell_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0, 0, 1, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Cylinder "ring" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            uniform token axis = "Z"
+                            float3[] extent = [(-0.051, -0.051, -0.002), (0.051, 0.051, 0.002)]
+                            double height = 0.004
+                            rel material:binding = </rizon_4r/Materials/ring_white>
+                            double radius = 0.051
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0.0025)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "link4"
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            matrix4d xformOp:transform = ( (-1, -1.2246467457095386e-16, -1.2246467991473537e-16, 0), (-1.2246467457095386e-16, 1, 1.2246468525851674e-16, 0), (1.2246467991473532e-16, 1.2246468525851679e-16, -1, 0), (0.01999999999999993, 0.03499999999999993, 0.76, 1) )
+                            double3 xformOp:translate = (-0.02, -0.03, -0.19)
+                            uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                            def Xform "shell" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/shell_4>
+                            )
+                            {
+                                quatd xformOp:orient = (0, 1, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cylinder "ring" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                uniform token axis = "Z"
+                                float3[] extent = [(-0.051, -0.051, -0.002), (0.051, 0.051, 0.002)]
+                                double height = 0.004
+                                rel material:binding = </rizon_4r/Materials/ring_white>
+                                double radius = 0.051
+                                quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0.0025, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "link5"
+                            {
+                                quatf xformOp:orient = (1, 0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                matrix4d xformOp:transform = ( (-1, -1.2246467457095386e-16, -1.2246467991473537e-16, 0), (-1.2246467457095386e-16, 1, 1.2246468525851674e-16, 0), (1.2246467991473532e-16, 1.2246468525851679e-16, -1, 0), (-9.020562075079397e-17, 0.009999999999999898, 0.9550000000000001, 1) )
+                                double3 xformOp:translate = (0.02, -0.025, -0.195)
+                                uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                                def Xform "shell" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/shell_5>
+                                )
+                                {
+                                    quatd xformOp:orient = (0, 0, 1, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Cylinder "ring" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token axis = "Z"
+                                    float3[] extent = [(-0.051, -0.051, -0.002), (0.051, 0.051, 0.002)]
+                                    double height = 0.004
+                                    rel material:binding = </rizon_4r/Materials/ring_white>
+                                    double radius = 0.051
+                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0.0025)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "link6"
+                                {
+                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    matrix4d xformOp:transform = ( (1, 2.4492935448568915e-16, 1.224646799147354e-16, 0), (2.4492935448568915e-16, -1, -1.224646852585167e-16, 0), (1.2246467991473532e-16, 1.2246468525851679e-16, -1, 0), (-1.171478501717223e-16, 0.03999999999999987, 1.145, 1) )
+                                    double3 xformOp:translate = (0, 0.03, -0.19)
+                                    uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                                    def Xform "shell" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/shell_6>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (0, 0, 1, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Cylinder "ring" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token axis = "Z"
+                                        float3[] extent = [(-0.051, -0.051, -0.002), (0.051, 0.051, 0.002)]
+                                        double height = 0.004
+                                        rel material:binding = </rizon_4r/Materials/ring_white>
+                                        double radius = 0.051
+                                        quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+                                        float3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0.0025, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "link7"
+                                    {
+                                        quatf xformOp:orient = (-0.70710677, 0, 0.70710677, 0)
+                                        float3 xformOp:scale = (1, 1, 1)
+                                        matrix4d xformOp:transform = ( (-3.422854187828242e-8, 1.22464676874942e-16, -0.9999999999999993, 0), (2.4492935448568915e-16, -1, -1.224646852585167e-16, 0), (-0.9999999999999993, -2.4492935867747665e-16, 3.422854187828242e-8, 0), (0.01499999999999985, 0.11299999999999985, 1.2550000000000001, 1) )
+                                        double3 xformOp:translate = (0.015, -0.073, -0.11)
+                                        uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                                        def Xform "shell"
+                                        {
+                                            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+                                            float3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                            def Xform "link7_assm_new_part_0" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/link7_assm_new_part_0>
+                                            )
+                                            {
+                                            }
+
+                                            def Xform "link7_assm_new_part_1" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/link7_assm_new_part_1>
+                                            )
+                                            {
+                                            }
+                                        }
+
+                                        def Cylinder "ring" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            uniform token axis = "Z"
+                                            float3[] extent = [(-0.051, -0.051, -0.002), (0.051, 0.051, 0.002)]
+                                            double height = 0.004
+                                            rel material:binding = </rizon_4r/Materials/ring_white>
+                                            double radius = 0.051
+                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                            float3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0.0025)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "convex_mesh" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/convex_mesh>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (0, 1, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "flange"
+                                        {
+                                            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+                                            float3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, -0.081)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "link7_removable_shell"
+                                        {
+                                            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+                                            float3 xformOp:scale = (1, 1, 1)
+                                            matrix4d xformOp:transform = ( (-3.422854187828242e-8, 1.22464676874942e-16, -0.9999999999999993, 0), (-3.673940344004244e-16, 1, 1.2246468945030414e-16, 0), (0.9999999999999993, 3.6739403859221195e-16, -3.422854187828242e-8, 0), (0.07999999999999981, 0.11299999999999986, 1.254999997775145, 1) )
+                                            double3 xformOp:translate = (0, 0, -0.065)
+                                            uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+                                        }
+                                    }
+
+                                    def Xform "convex_mesh" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/convex_mesh_1>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (0, 0, 1, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+
+                                def Xform "convex_mesh" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/convex_mesh_2>
+                                )
+                                {
+                                    quatd xformOp:orient = (0, 0, 1, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "convex_mesh" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/convex_mesh_3>
+                            )
+                            {
+                                quatd xformOp:orient = (0, 1, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "convex_mesh" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/convex_mesh_4>
+                        )
+                        {
+                            quatd xformOp:orient = (0, 0, 1, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "convex_mesh" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/convex_mesh_5>
+                    )
+                    {
+                        quatd xformOp:orient = (0, 1, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "convex_mesh" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/convex_mesh_6>
+                )
+                {
+                    quatd xformOp:orient = (0, 0, 1, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+
+            def Scope "workspace"
+            {
+                def Scope "origin"
+                {
+                }
+
+                def Scope "geometry"
+                {
+                    def Scope "sphere"
+                    {
+                    }
+                }
+            }
+
+            def Xform "convex_mesh" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/convex_mesh_7>
+            )
+            {
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+

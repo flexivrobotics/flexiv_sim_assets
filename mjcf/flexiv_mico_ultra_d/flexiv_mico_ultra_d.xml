@@ -1,0 +1,235 @@
+<mujoco model="flexiv_mico_ultra_d">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <compiler angle="radian" meshdir="assets" autolimits="true" inertiafromgeom="false" balanceinertia="true"/>
+  <option integrator="implicitfast"/>
+  <default>
+    <default class="flexiv_mico_ultra_d">
+      <site size="0.005" group="4"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" contype="0" conaffinity="1"/>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="material_0" rgba="0.75294 0.75294 0.75294 1"/>
+    <material name="material_1" rgba="0.487364 0.487364 0.527718 1" specular="0.600013" shininess="0.015686281"/>
+    <material name="material_2" rgba="0.969921 0.969921 0.969921 1" specular="0.072304" shininess="0.092156872"/>
+    <material name="material_3" rgba="0.501960813999 1 1 1" specular="0.5" shininess="0.5"/>
+    <mesh name="MICO-Ultra-D_visual_base_link_base_link" file="MICO-Ultra-D/visual/base_link/base_link.obj"/>
+    <mesh name="MICO-Ultra-D_collision_base_link" file="MICO-Ultra-D/collision/base_link.stl"/>
+    <mesh name="MICO-Ultra-D_visual_link1_link1" file="MICO-Ultra-D/visual/link1/link1.obj"/>
+    <mesh name="MICO-Ultra-D_collision_link1" file="MICO-Ultra-D/collision/link1.stl"/>
+    <mesh name="MICO-Ultra-D_visual_link2_link2" file="MICO-Ultra-D/visual/link2/link2.obj"/>
+    <mesh name="MICO-Ultra-D_collision_link2" file="MICO-Ultra-D/collision/link2.stl"/>
+    <mesh name="Enlight-L_visual_link1_link1_0" file="Enlight-L/visual/link1/link1_0.obj"/>
+    <mesh name="Enlight-L_visual_link1_link1_1" file="Enlight-L/visual/link1/link1_1.obj"/>
+    <mesh name="Enlight-L_collision_link1" file="Enlight-L/collision/link1.stl"/>
+    <mesh name="Enlight-L_visual_link2_link2_0" file="Enlight-L/visual/link2/link2_0.obj"/>
+    <mesh name="Enlight-L_visual_link2_link2_1" file="Enlight-L/visual/link2/link2_1.obj"/>
+    <mesh name="Enlight-L_collision_link2" file="Enlight-L/collision/link2.stl"/>
+    <mesh name="Enlight-L_visual_link3_link3_0" file="Enlight-L/visual/link3/link3_0.obj"/>
+    <mesh name="Enlight-L_visual_link3_link3_1" file="Enlight-L/visual/link3/link3_1.obj"/>
+    <mesh name="Enlight-L_collision_link3" file="Enlight-L/collision/link3.stl"/>
+    <mesh name="Enlight-L_visual_link4_link4_0" file="Enlight-L/visual/link4/link4_0.obj"/>
+    <mesh name="Enlight-L_visual_link4_link4_1" file="Enlight-L/visual/link4/link4_1.obj"/>
+    <mesh name="Enlight-L_collision_link4" file="Enlight-L/collision/link4.stl"/>
+    <mesh name="Enlight-L_visual_link5_link5_0" file="Enlight-L/visual/link5/link5_0.obj"/>
+    <mesh name="Enlight-L_visual_link5_link5_1" file="Enlight-L/visual/link5/link5_1.obj"/>
+    <mesh name="Enlight-L_collision_link5" file="Enlight-L/collision/link5.stl"/>
+    <mesh name="Enlight-L_visual_link6_link6_0" file="Enlight-L/visual/link6/link6_0.obj"/>
+    <mesh name="Enlight-L_visual_link6_link6_1" file="Enlight-L/visual/link6/link6_1.obj"/>
+    <mesh name="Enlight-L_collision_link6" file="Enlight-L/collision/link6.stl"/>
+    <mesh name="Enlight-L_visual_link7_link7_0" file="Enlight-L/visual/link7/link7_0.obj"/>
+    <mesh name="Enlight-L_visual_link7_link7_1" file="Enlight-L/visual/link7/link7_1.obj"/>
+    <mesh name="Enlight-L_collision_link7" file="Enlight-L/collision/link7.stl"/>
+  </asset>
+  <worldbody>
+    <body name="body_base_link" childclass="flexiv_mico_ultra_d">
+      <inertial mass="162" pos="0.00036864 -2.2548e-06 0.24081"
+        fullinertia="3.781980223 9.496 7.029 -0.065 0.018 0.073"/>
+      <geom class="visual" mesh="MICO-Ultra-D_visual_base_link_base_link" material="material_0"/>
+      <geom class="collision" mesh="MICO-Ultra-D_collision_base_link"/>
+      <body name="body_link1" pos="0 0 0.844">
+        <inertial mass="8.5" pos="-0.0013583 3.2038e-06 0.081361" fullinertia="0.133 0.122 0.048 -0.003 0.031 -0.006"/>
+        <joint name="body_joint1" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="4.77066"
+          actuatorfrcrange="-400 400"/>
+        <geom class="visual" mesh="MICO-Ultra-D_visual_link1_link1" material="material_0"/>
+        <geom class="collision" mesh="MICO-Ultra-D_collision_link1"/>
+        <body name="body_link2" pos="0.04 0 0.112">
+          <inertial mass="18.5" pos="-0.011412 -0.00044055 0.15578"
+            fullinertia="0.419 0.41 0.128 -0.001 -0.067 -0.001"/>
+          <joint name="body_joint2" type="hinge" axis="0 1 0" range="0 1.5708" armature="4.77066"
+            actuatorfrcrange="-400 400"/>
+          <geom class="visual" mesh="MICO-Ultra-D_visual_link2_link2" material="material_0"/>
+          <geom class="collision" mesh="MICO-Ultra-D_collision_link2"/>
+          <body name="body_neck_flange" pos="-0.04 0 0.39">
+            <site name="body_neck_attachment_site"/>
+          </body>
+          <body name="left_arm_link1" pos="-0.04 0.170999999999 0.293999463712"
+            quat="0.707105482511 -0.707108079859 0 0">
+            <inertial mass="2.484" pos="0.0001 0.0105 0.0766" fullinertia="0.0096 0.0094 0.0031 0 0 0.0007"/>
+            <joint name="left_arm_joint1" type="hinge" axis="0 0 1" range="-6.3705 6.3705" armature="0.98528"
+              actuatorfrcrange="-100 100"/>
+            <geom class="visual" mesh="Enlight-L_visual_link1_link1_0" material="material_1"/>
+            <geom class="visual" mesh="Enlight-L_visual_link1_link1_1" material="material_2"/>
+            <geom class="collision" mesh="Enlight-L_collision_link1"/>
+            <body name="left_arm_link2" pos="0 -0.037 0.114" quat="0.707106781187 0.707106781187 0 0">
+              <inertial mass="2.698" pos="0.0001 0.0861 -0.0262" fullinertia="0.0133 0.0038 0.0129 0 0 -0.0022"/>
+              <joint name="left_arm_joint2" type="hinge" axis="0 0 1" range="-2.1817 2.1817" armature="0.98528"
+                actuatorfrcrange="-100 100"/>
+              <geom class="visual" mesh="Enlight-L_visual_link2_link2_0" material="material_1"/>
+              <geom class="visual" mesh="Enlight-L_visual_link2_link2_1" material="material_2"/>
+              <geom class="collision" mesh="Enlight-L_collision_link2"/>
+              <body name="left_arm_link3" pos="0 0.181 -0.037" quat="0.707106781187 -0.707106781187 0 0">
+                <inertial mass="2.475" pos="0.0001 -0.0105 0.073" fullinertia="0.009 0.0088 0.0031 0 0 -0.0007"/>
+                <joint name="left_arm_joint3" type="hinge" axis="0 0 1" range="-6.3705 6.3705" armature="0.98528"
+                  actuatorfrcrange="-100 100"/>
+                <geom class="visual" mesh="Enlight-L_visual_link3_link3_0" material="material_2"/>
+                <geom class="visual" mesh="Enlight-L_visual_link3_link3_1" material="material_1"/>
+                <geom class="collision" mesh="Enlight-L_collision_link3"/>
+                <body name="left_arm_link4" pos="0 0.037 0.109" quat="0.707106781187 -0.707106781187 0 0">
+                  <inertial mass="1.96" pos="0.0002 -0.0643 -0.019" fullinertia="0.0087 0.0026 0.0083 0 0 0.0019"/>
+                  <joint name="left_arm_joint4" type="hinge" axis="0 0 1" range="-2.1817 2.1817" armature="0.98528"
+                    actuatorfrcrange="-100 100"/>
+                  <geom class="visual" mesh="Enlight-L_visual_link4_link4_0" material="material_1"/>
+                  <geom class="visual" mesh="Enlight-L_visual_link4_link4_1" material="material_2"/>
+                  <geom class="collision" mesh="Enlight-L_collision_link4"/>
+                  <body name="left_arm_link5" pos="0 -0.156 -0.037" quat="0.707106781187 0.707106781187 0 0">
+                    <inertial mass="1.458" pos="0.0002 0.01 0.0841" fullinertia="0.0053 0.0053 0.0014 0 0 0.0003"/>
+                    <joint name="left_arm_joint5" type="hinge" axis="0 0 1" range="-6.3705 6.3705" armature="0.48413"
+                      actuatorfrcrange="-21 21"/>
+                    <geom class="visual" mesh="Enlight-L_visual_link5_link5_0" material="material_2"/>
+                    <geom class="visual" mesh="Enlight-L_visual_link5_link5_1" material="material_1"/>
+                    <geom class="collision" mesh="Enlight-L_collision_link5"/>
+                    <body name="left_arm_link6" pos="0 -0.0261 0.124" quat="0.707106781187 0.707106781187 0 0">
+                      <inertial mass="1.384" pos="0.0003 0.0691 -0.0169"
+                        fullinertia="0.0041 0.0016 0.0039 0 0 -0.0008"/>
+                      <joint name="left_arm_joint6" type="hinge" axis="0 0 1" range="-2.1817 2.1817" armature="0.48413"
+                        actuatorfrcrange="-21 21"/>
+                      <geom class="visual" mesh="Enlight-L_visual_link6_link6_0" material="material_1"/>
+                      <geom class="visual" mesh="Enlight-L_visual_link6_link6_1" material="material_2"/>
+                      <geom class="collision" mesh="Enlight-L_collision_link6"/>
+                      <body name="left_arm_link7" pos="0 0.134 -0.0261" quat="0.707106781187 -0.707106781187 0 0">
+                        <inertial mass="0.445" pos="0.0006 0 0.0105" fullinertia="0.0037 0.0037 0.0004 0 0 0"/>
+                        <joint name="left_arm_joint7" type="hinge" axis="0 0 1" range="-6.3705 6.3705"
+                          armature="0.48413" actuatorfrcrange="-21 21"/>
+                        <geom class="visual" mesh="Enlight-L_visual_link7_link7_0" material="material_3"/>
+                        <geom class="visual" mesh="Enlight-L_visual_link7_link7_1" material="material_2"/>
+                        <geom class="collision" mesh="Enlight-L_collision_link7"/>
+                        <body name="left_arm_flange" pos="0 0 0.048">
+                          <site name="left_arm_attachment_site"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="right_arm_link1" pos="-0.0400003874241 -0.170999999999 0.293999463712"
+            quat="9.38183945609e-07 -9.38187391757e-07 -0.707108079859 0.707105482511">
+            <inertial mass="2.484" pos="0.0001 0.0105 0.0766" fullinertia="0.0096 0.0094 0.0031 0 0 0.0007"/>
+            <joint name="right_arm_joint1" type="hinge" axis="0 0 1" range="-6.3705 6.3705" armature="0.98528"
+              actuatorfrcrange="-100 100"/>
+            <geom class="visual" mesh="Enlight-L_visual_link1_link1_0" material="material_1"/>
+            <geom class="visual" mesh="Enlight-L_visual_link1_link1_1" material="material_2"/>
+            <geom class="collision" mesh="Enlight-L_collision_link1"/>
+            <body name="right_arm_link2" pos="0 -0.037 0.114" quat="0.707106781187 0.707106781187 0 0">
+              <inertial mass="2.698" pos="0.0001 0.0861 -0.0262" fullinertia="0.0133 0.0038 0.0129 0 0 -0.0022"/>
+              <joint name="right_arm_joint2" type="hinge" axis="0 0 1" range="-2.1817 2.1817" armature="0.98528"
+                actuatorfrcrange="-100 100"/>
+              <geom class="visual" mesh="Enlight-L_visual_link2_link2_0" material="material_1"/>
+              <geom class="visual" mesh="Enlight-L_visual_link2_link2_1" material="material_2"/>
+              <geom class="collision" mesh="Enlight-L_collision_link2"/>
+              <body name="right_arm_link3" pos="0 0.181 -0.037" quat="0.707106781187 -0.707106781187 0 0">
+                <inertial mass="2.475" pos="0.0001 -0.0105 0.073" fullinertia="0.009 0.0088 0.0031 0 0 -0.0007"/>
+                <joint name="right_arm_joint3" type="hinge" axis="0 0 1" range="-6.3705 6.3705" armature="0.98528"
+                  actuatorfrcrange="-100 100"/>
+                <geom class="visual" mesh="Enlight-L_visual_link3_link3_0" material="material_2"/>
+                <geom class="visual" mesh="Enlight-L_visual_link3_link3_1" material="material_1"/>
+                <geom class="collision" mesh="Enlight-L_collision_link3"/>
+                <body name="right_arm_link4" pos="0 0.037 0.109" quat="0.707106781187 -0.707106781187 0 0">
+                  <inertial mass="1.96" pos="0.0002 -0.0643 -0.019" fullinertia="0.0087 0.0026 0.0083 0 0 0.0019"/>
+                  <joint name="right_arm_joint4" type="hinge" axis="0 0 1" range="-2.1817 2.1817" armature="0.98528"
+                    actuatorfrcrange="-100 100"/>
+                  <geom class="visual" mesh="Enlight-L_visual_link4_link4_0" material="material_1"/>
+                  <geom class="visual" mesh="Enlight-L_visual_link4_link4_1" material="material_2"/>
+                  <geom class="collision" mesh="Enlight-L_collision_link4"/>
+                  <body name="right_arm_link5" pos="0 -0.156 -0.037" quat="0.707106781187 0.707106781187 0 0">
+                    <inertial mass="1.458" pos="0.0002 0.01 0.0841" fullinertia="0.0053 0.0053 0.0014 0 0 0.0003"/>
+                    <joint name="right_arm_joint5" type="hinge" axis="0 0 1" range="-6.3705 6.3705" armature="0.48413"
+                      actuatorfrcrange="-21 21"/>
+                    <geom class="visual" mesh="Enlight-L_visual_link5_link5_0" material="material_2"/>
+                    <geom class="visual" mesh="Enlight-L_visual_link5_link5_1" material="material_1"/>
+                    <geom class="collision" mesh="Enlight-L_collision_link5"/>
+                    <body name="right_arm_link6" pos="0 -0.0261 0.124" quat="0.707106781187 0.707106781187 0 0">
+                      <inertial mass="1.384" pos="0.0003 0.0691 -0.0169"
+                        fullinertia="0.0041 0.0016 0.0039 0 0 -0.0008"/>
+                      <joint name="right_arm_joint6" type="hinge" axis="0 0 1" range="-2.1817 2.1817" armature="0.48413"
+                        actuatorfrcrange="-21 21"/>
+                      <geom class="visual" mesh="Enlight-L_visual_link6_link6_0" material="material_1"/>
+                      <geom class="visual" mesh="Enlight-L_visual_link6_link6_1" material="material_2"/>
+                      <geom class="collision" mesh="Enlight-L_collision_link6"/>
+                      <body name="right_arm_link7" pos="0 0.134 -0.0261" quat="0.707106781187 -0.707106781187 0 0">
+                        <inertial mass="0.445" pos="0.0006 0 0.0105" fullinertia="0.0037 0.0037 0.0004 0 0 0"/>
+                        <joint name="right_arm_joint7" type="hinge" axis="0 0 1" range="-6.3705 6.3705"
+                          armature="0.48413" actuatorfrcrange="-21 21"/>
+                        <geom class="visual" mesh="Enlight-L_visual_link7_link7_0" material="material_3"/>
+                        <geom class="visual" mesh="Enlight-L_visual_link7_link7_1" material="material_2"/>
+                        <geom class="collision" mesh="Enlight-L_collision_link7"/>
+                        <body name="right_arm_flange" pos="0 0 0.048">
+                          <site name="right_arm_attachment_site"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position class="flexiv_mico_ultra_d" name="body_joint1" joint="body_joint1" kp="2340" kv="112"
+      ctrlrange="-1.5708 1.5708" forcerange="-400 400"/>
+    <position class="flexiv_mico_ultra_d" name="body_joint2" joint="body_joint2" kp="2340" kv="112" ctrlrange="0 1.5708"
+      forcerange="-400 400"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint1" joint="left_arm_joint1" kp="2340" kv="112"
+      ctrlrange="-6.3705 6.3705" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint2" joint="left_arm_joint2" kp="2340" kv="112"
+      ctrlrange="-2.1817 2.1817" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint3" joint="left_arm_joint3" kp="2340" kv="112"
+      ctrlrange="-6.3705 6.3705" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint4" joint="left_arm_joint4" kp="2340" kv="112"
+      ctrlrange="-2.1817 2.1817" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint5" joint="left_arm_joint5" kp="280" kv="21.5"
+      ctrlrange="-6.3705 6.3705" forcerange="-21 21"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint6" joint="left_arm_joint6" kp="280" kv="21.5"
+      ctrlrange="-2.1817 2.1817" forcerange="-21 21"/>
+    <position class="flexiv_mico_ultra_d" name="left_arm_joint7" joint="left_arm_joint7" kp="280" kv="21.5"
+      ctrlrange="-6.3705 6.3705" forcerange="-21 21"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint1" joint="right_arm_joint1" kp="2340" kv="112"
+      ctrlrange="-6.3705 6.3705" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint2" joint="right_arm_joint2" kp="2340" kv="112"
+      ctrlrange="-2.1817 2.1817" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint3" joint="right_arm_joint3" kp="2340" kv="112"
+      ctrlrange="-6.3705 6.3705" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint4" joint="right_arm_joint4" kp="2340" kv="112"
+      ctrlrange="-2.1817 2.1817" forcerange="-100 100"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint5" joint="right_arm_joint5" kp="280" kv="21.5"
+      ctrlrange="-6.3705 6.3705" forcerange="-21 21"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint6" joint="right_arm_joint6" kp="280" kv="21.5"
+      ctrlrange="-2.1817 2.1817" forcerange="-21 21"/>
+    <position class="flexiv_mico_ultra_d" name="right_arm_joint7" joint="right_arm_joint7" kp="280" kv="21.5"
+      ctrlrange="-6.3705 6.3705" forcerange="-21 21"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 -0.698132 0 1.570796 1.570796 -1.570796 0 0 0.698132 0 -1.570796 -1.570796 1.570796 0"
+      ctrl="0 0 0 -0.698132 0 1.570796 1.570796 -1.570796 0 0 0.698132 0 -1.570796 -1.570796 1.570796 0"/>
+  </keyframe>
+</mujoco>

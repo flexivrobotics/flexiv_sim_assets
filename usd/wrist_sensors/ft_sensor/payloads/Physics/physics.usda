@@ -1,0 +1,120 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "ft_sensor"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "ft_sensor" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    over "Geometry"
+    {
+        over "ft_sensor_base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+        )
+        {
+            double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+            float physics:mass = 0.0001
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "link7_proximal" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.000149, 0.000149, 0.000282, 0, 0, 0]
+                point3f physics:centerOfMass = (0, 0, 0.0148)
+                float3 physics:diagonalInertia = (0.000149, 0.000149, 0.000282)
+                float physics:mass = 0.2485
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                over "link7_distal" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.000105, 0.000105, 0.000181, 0, 0, 0]
+                    point3f physics:centerOfMass = (0, 0, 0.0085)
+                    float3 physics:diagonalInertia = (0.000105, 0.000105, 0.000181)
+                    float physics:mass = 0.249
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "flange" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [1e-7, 1e-7, 1e-7, 0, 0, 0]
+                        point3f physics:centerOfMass = (0, 0, 0)
+                        float3 physics:diagonalInertia = (1e-7, 1e-7, 1e-7)
+                        float physics:mass = 0.0001
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsFixedJoint "root_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </ft_sensor>
+            custom rel physics:body1
+            append rel physics:body1 = </ft_sensor/Geometry/ft_sensor_base_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "ft_sensor_base_link_to_link7_proximal"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </ft_sensor/Geometry/ft_sensor_base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal>
+            point3f physics:localPos0 = (0, 0, -0.016)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "link7_ft_sensor"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal>
+            custom rel physics:body1
+            append rel physics:body1 = </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal/link7_distal>
+            point3f physics:localPos0 = (0, 0, 0.0235)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "link7_distal_to_flange"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal/link7_distal>
+            custom rel physics:body1
+            append rel physics:body1 = </ft_sensor/Geometry/ft_sensor_base_link/link7_proximal/link7_distal/flange>
+            point3f physics:localPos0 = (0, 0, 0.0285)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI"]
+)
+{
+}
+

@@ -1,0 +1,67 @@
+#usda 1.0
+(
+    defaultPrim = "grav"
+    subLayers = [
+        @./physics.usda@
+    ]
+)
+
+over "grav" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+
+    over "Physics"
+    {
+        over "left_outer_knuckle_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.0010000000474974513
+        }
+
+        over "left_inner_knuckle_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.0010000000474974513
+        }
+
+        over "left_inner_finger_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.0010000000474974513
+        }
+
+        over "right_outer_knuckle_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.0010000000474974513
+        }
+
+        over "right_inner_knuckle_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.0010000000474974513
+        }
+
+        over "right_inner_finger_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.0010000000474974513
+        }
+
+        over "finger_width_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.8843521475791931
+        }
+    }
+}
+

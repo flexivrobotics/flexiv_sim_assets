@@ -1,0 +1,152 @@
+<mujoco model="flexiv_rizon_4s">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <compiler angle="radian" meshdir="assets" autolimits="true" inertiafromgeom="false" balanceinertia="true"/>
+  <option integrator="implicitfast"/>
+  <default>
+    <default class="flexiv_rizon_4s">
+      <site size="0.005" group="4"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" contype="0" conaffinity="1"/>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="material_0" rgba="0.487364 0.487364 0.527718 1" specular="0.600013" shininess="0.015686281"/>
+    <material name="material_1" rgba="0.969921 0.969921 0.969921 1" specular="0.072304" shininess="0.092156872"/>
+    <material name="material_2" rgba="0.969921 0.969921 0.969921 1"/>
+    <mesh name="Rizon-4s_visual_link0_link0" file="Rizon-4s/visual/link0/link0.obj"/>
+    <mesh name="Rizon-4s_collision_link0" file="Rizon-4s/collision/link0.stl"/>
+    <mesh name="Rizon-4s_visual_link1_link1_0" file="Rizon-4s/visual/link1/link1_0.obj"/>
+    <mesh name="Rizon-4s_visual_link1_link1_1" file="Rizon-4s/visual/link1/link1_1.obj"/>
+    <mesh name="Rizon-4s_collision_link1" file="Rizon-4s/collision/link1.stl"/>
+    <mesh name="Rizon-4s_visual_link2_link2_0" file="Rizon-4s/visual/link2/link2_0.obj"/>
+    <mesh name="Rizon-4s_visual_link2_link2_1" file="Rizon-4s/visual/link2/link2_1.obj"/>
+    <mesh name="Rizon-4s_collision_link2" file="Rizon-4s/collision/link2.stl"/>
+    <mesh name="Rizon-4s_visual_link3_link3_0" file="Rizon-4s/visual/link3/link3_0.obj"/>
+    <mesh name="Rizon-4s_visual_link3_link3_1" file="Rizon-4s/visual/link3/link3_1.obj"/>
+    <mesh name="Rizon-4s_collision_link3" file="Rizon-4s/collision/link3.stl"/>
+    <mesh name="Rizon-4s_visual_link4_link4_0" file="Rizon-4s/visual/link4/link4_0.obj"/>
+    <mesh name="Rizon-4s_visual_link4_link4_1" file="Rizon-4s/visual/link4/link4_1.obj"/>
+    <mesh name="Rizon-4s_collision_link4" file="Rizon-4s/collision/link4.stl"/>
+    <mesh name="Rizon-4s_visual_link5_link5_0" file="Rizon-4s/visual/link5/link5_0.obj"/>
+    <mesh name="Rizon-4s_visual_link5_link5_1" file="Rizon-4s/visual/link5/link5_1.obj"/>
+    <mesh name="Rizon-4s_collision_link5" file="Rizon-4s/collision/link5.stl"/>
+    <mesh name="Rizon-4s_visual_link6_link6_0" file="Rizon-4s/visual/link6/link6_0.obj"/>
+    <mesh name="Rizon-4s_visual_link6_link6_1" file="Rizon-4s/visual/link6/link6_1.obj"/>
+    <mesh name="Rizon-4s_collision_link6" file="Rizon-4s/collision/link6.stl"/>
+    <mesh name="Rizon-4s_visual_link7_link7" file="Rizon-4s/visual/link7/link7.obj"/>
+    <mesh name="Rizon-4s_collision_link7" file="Rizon-4s/collision/link7.stl"/>
+  </asset>
+  <worldbody>
+    <body name="base_link" childclass="flexiv_rizon_4s">
+      <inertial mass="3.788" pos="0.0002 -0.0007 0.0871" fullinertia="0.0182 0.0184 0.01 0 0 0.0001"/>
+      <geom class="visual" mesh="Rizon-4s_visual_link0_link0" material="material_0"/>
+      <geom class="collision" mesh="Rizon-4s_collision_link0"/>
+      <body name="link1" pos="0 0 0.155" quat="6.12323399574e-17 0 0 1">
+        <inertial mass="3.596" pos="0.0001 0.0035 0.15" fullinertia="0.0274 0.0273 0.0071 0 0 0.0011"/>
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-2.8798 2.8798" armature="3.169792"
+          actuatorfrcrange="-123 123"/>
+        <geom class="visual" mesh="Rizon-4s_visual_link1_link1_0" material="material_1"/>
+        <geom class="visual" mesh="Rizon-4s_visual_link1_link1_1" material="material_0"/>
+        <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.062 0.002" material="material_2"/>
+        <geom class="collision" mesh="Rizon-4s_collision_link1"/>
+        <body name="link2" pos="0 0.03 0.21">
+          <inertial mass="2.69" pos="-0.0003 0.0361 0.0998" fullinertia="0.023 0.0239 0.0036 0 0 -0.0001"/>
+          <joint name="joint2" type="hinge" axis="0 1 0" range="-2.3562 2.3562" armature="3.169792"
+            actuatorfrcrange="-123 123"/>
+          <geom class="visual" mesh="Rizon-4s_visual_link2_link2_0" material="material_0"/>
+          <geom class="visual" mesh="Rizon-4s_visual_link2_link2_1" material="material_1"/>
+          <geom class="visual" pos="0 -0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
+            size="0.062 0.002" material="material_2"/>
+          <geom class="collision" mesh="Rizon-4s_collision_link2"/>
+          <body name="link3" pos="0 0.035 0.205">
+            <inertial mass="2.354" pos="-0.0123 -0.0012 0.1366"
+              fullinertia="0.0143 0.0137 0.004 0.0001 -0.0015 -0.0005"/>
+            <joint name="joint3" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="1.375488"
+              actuatorfrcrange="-64 64"/>
+            <geom class="visual" mesh="Rizon-4s_visual_link3_link3_0" material="material_0"/>
+            <geom class="visual" mesh="Rizon-4s_visual_link3_link3_1" material="material_1"/>
+            <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.051 0.002" material="material_2"/>
+            <geom class="collision" mesh="Rizon-4s_collision_link3"/>
+            <body name="link4" pos="-0.02 -0.03 0.19" quat="6.12323399574e-17 0 0 1">
+              <inertial mass="2.354" pos="-0.0129 0.0313 0.1034"
+                fullinertia="0.018 0.0184 0.003 0.0001 -0.0016 -0.0012"/>
+              <joint name="joint4" type="hinge" axis="0 1 0" range="-1.9548 2.7751" armature="1.375488"
+                actuatorfrcrange="-64 64"/>
+              <geom class="visual" mesh="Rizon-4s_visual_link4_link4_0" material="material_1"/>
+              <geom class="visual" mesh="Rizon-4s_visual_link4_link4_1" material="material_0"/>
+              <geom class="visual" pos="0 -0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
+                size="0.051 0.002" material="material_2"/>
+              <geom class="collision" mesh="Rizon-4s_collision_link4"/>
+              <body name="link5" pos="-0.02 0.025 0.195" quat="6.12323399574e-17 0 0 1">
+                <inertial mass="2.31" pos="0.0003 0.0014 0.1363" fullinertia="0.0142 0.0135 0.0037 0 0 0.0005"/>
+                <joint name="joint5" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="0.134325"
+                  actuatorfrcrange="-39 39"/>
+                <geom class="visual" mesh="Rizon-4s_visual_link5_link5_0" material="material_0"/>
+                <geom class="visual" mesh="Rizon-4s_visual_link5_link5_1" material="material_1"/>
+                <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.051 0.002" material="material_2"/>
+                <geom class="collision" mesh="Rizon-4s_collision_link5"/>
+                <body name="link6" pos="0 0.03 0.19">
+                  <inertial mass="2.223" pos="0.0202 0.0596 0.0724"
+                    fullinertia="0.0085 0.009 0.0042 0.0004 0.0012 0.0018"/>
+                  <joint name="joint6" type="hinge" axis="0 1 0" range="-1.4835 4.6251" armature="0.134325"
+                    actuatorfrcrange="-39 39"/>
+                  <geom class="visual" mesh="Rizon-4s_visual_link6_link6_0" material="material_0"/>
+                  <geom class="visual" mesh="Rizon-4s_visual_link6_link6_1" material="material_1"/>
+                  <geom class="visual" pos="0 -0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
+                    size="0.051 0.002" material="material_2"/>
+                  <geom class="collision" mesh="Rizon-4s_collision_link6"/>
+                  <body name="link7_proximal" pos="-0.015 0.073 0.11" quat="0.707106781187 0 -0.707106781187 0">
+                    <inertial mass="1.020493" pos="0 0.0001 0.036"
+                      fullinertia="0.001509 0.001507 0.001078 0 -1e-06 -2e-06"/>
+                    <joint name="joint7" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="0.134325"
+                      actuatorfrcrange="-39 39"/>
+                    <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.051 0.002" material="material_2"/>
+                    <body name="link7_distal" pos="0 0 0.094" quat="6.12323399574e-17 0 0 1">
+                      <inertial mass="0.382507" pos="0 0 0.0095" fullinertia="0.000422 0.000424 0.000722 0 0 0"/>
+                      <geom class="visual" pos="0 0 -0.094" quat="6.12323399574e-17 0 0 1"
+                        mesh="Rizon-4s_visual_link7_link7" material="material_0"/>
+                      <geom class="collision" pos="0 0 -0.094" quat="6.12323399574e-17 0 0 1"
+                        mesh="Rizon-4s_collision_link7"/>
+                      <site name="link7_ft_sensor"/>
+                      <body name="flange" pos="0 0 0.03">
+                        <site name="attachment_site"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position class="flexiv_rizon_4s" name="joint1" joint="joint1" kp="4000" kv="80" ctrlrange="-2.8798 2.8798"
+      forcerange="-123 123"/>
+    <position class="flexiv_rizon_4s" name="joint2" joint="joint2" kp="4000" kv="80" ctrlrange="-2.3562 2.3562"
+      forcerange="-123 123"/>
+    <position class="flexiv_rizon_4s" name="joint3" joint="joint3" kp="5000" kv="70" ctrlrange="-3.0543 3.0543"
+      forcerange="-64 64"/>
+    <position class="flexiv_rizon_4s" name="joint4" joint="joint4" kp="5000" kv="70" ctrlrange="-1.9548 2.7751"
+      forcerange="-64 64"/>
+    <position class="flexiv_rizon_4s" name="joint5" joint="joint5" kp="1500" kv="15" ctrlrange="-3.0543 3.0543"
+      forcerange="-39 39"/>
+    <position class="flexiv_rizon_4s" name="joint6" joint="joint6" kp="1500" kv="15" ctrlrange="-1.4835 4.6251"
+      forcerange="-39 39"/>
+    <position class="flexiv_rizon_4s" name="joint7" joint="joint7" kp="1500" kv="15" ctrlrange="-3.0543 3.0543"
+      forcerange="-39 39"/>
+  </actuator>
+  <sensor>
+    <force name="link7_ft_sensor_force" site="link7_ft_sensor"/>
+    <torque name="link7_ft_sensor_torque" site="link7_ft_sensor"/>
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 -0.6981317 0 1.57079632679 0 0.6981317 0"
+      ctrl="0 -0.6981317 0 1.57079632679 0 0.6981317 0"/>
+  </keyframe>
+</mujoco>

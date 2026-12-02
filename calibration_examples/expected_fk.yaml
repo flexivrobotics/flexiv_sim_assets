@@ -1,0 +1,234 @@
+# Expected forward kinematics of each calibrated example: at the joint positions q
+# (rad), the pose of each arm's flange in the robot's base frame (a single arm's
+# base_link, or the body base of a robot with a body), as xyz (m) and a wxyz
+# quaternion. Computed from the example's calibrated kinematics YAML, and checked
+# against its reference URDF from RDK. A simulator that applies the calibration
+# should put its flanges here.
+rizon_4s:
+  kinematics: Rizon4_calibrated_kinematics.example.yaml
+  reference_urdf: Rizon4_calibrated.example.urdf
+  cases:
+  - q:
+      joint1: 0.0
+      joint2: 0.0
+      joint3: 0.0
+      joint4: 0.0
+      joint5: 0.0
+      joint6: 0.0
+      joint7: 0.0
+    flange:
+      flange:
+        xyz:
+        - 0.183666431
+        - -0.107805345
+        - 1.254449655
+        quat_wxyz:
+        - 0.704833847
+        - -0.005250797
+        - 0.709349187
+        - 0.00232564
+  - q:
+      joint1: 0.688844
+      joint2: 0.515909
+      joint3: -0.158857
+      joint4: -0.482166
+      joint5: 0.022549
+      joint6: -0.190132
+      joint7: 0.567597
+    flange:
+      flange:
+        xyz:
+        - -0.298256361
+        - -0.375403413
+        - 1.11855401
+        quat_wxyz:
+        - 0.775101307
+        - 0.022737256
+        - 0.376917579
+        - 0.506590682
+  - q:
+      joint1: -0.393375
+      joint2: -0.046806
+      joint3: 0.166764
+      joint4: 0.816226
+      joint5: 0.009374
+      joint6: -0.436324
+      joint7: 0.511608
+    flange:
+      flange:
+        xyz:
+        - 0.426726181
+        - -0.208776444
+        - 0.876947008
+        quat_wxyz:
+        - 0.129888459
+        - 0.350111652
+        - 0.9272776
+        - 0.026590832
+  - q:
+      joint1: 0.236738
+      joint2: -0.498987
+      joint3: 0.819493
+      joint4: 0.965571
+      joint5: 0.620434
+      joint6: 0.804332
+      joint7: -0.379705
+    flange:
+      flange:
+        xyz:
+        - 0.547374699
+        - 0.481615112
+        - 0.769273731
+        quat_wxyz:
+        - 0.299528397
+        - -0.352232125
+        - 0.691917961
+        - 0.554495089
+enlight_ll:
+  kinematics: EnlightLL_calibrated_kinematics.example.yaml
+  reference_urdf: EnlightLL_calibrated.example.urdf
+  cases:
+  - q:
+      ARM_1.joint1: 0.0
+      ARM_1.joint2: 0.0
+      ARM_1.joint3: 0.0
+      ARM_1.joint4: 0.0
+      ARM_1.joint5: 0.0
+      ARM_1.joint6: 0.0
+      ARM_1.joint7: 0.0
+      ARM_2.joint1: 0.0
+      ARM_2.joint2: 0.0
+      ARM_2.joint3: 0.0
+      ARM_2.joint4: 0.0
+      ARM_2.joint5: 0.0
+      ARM_2.joint6: 0.0
+      ARM_2.joint7: 0.0
+    flange:
+      ARM_1:
+        xyz:
+        - 0.0
+        - 0.2
+        - 1.012
+        quat_wxyz:
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+      ARM_2:
+        xyz:
+        - 0.0
+        - -0.2
+        - 1.012
+        quat_wxyz:
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+  - q:
+      ARM_1.joint1: 0.688844
+      ARM_1.joint2: 0.515909
+      ARM_1.joint3: -0.158857
+      ARM_1.joint4: -0.482166
+      ARM_1.joint5: 0.022549
+      ARM_1.joint6: -0.190132
+      ARM_1.joint7: 0.567597
+      ARM_2.joint1: -0.393375
+      ARM_2.joint2: -0.046806
+      ARM_2.joint3: 0.166764
+      ARM_2.joint4: 0.816226
+      ARM_2.joint5: 0.009374
+      ARM_2.joint6: -0.436324
+      ARM_2.joint7: 0.511608
+    flange:
+      ARM_1:
+        xyz:
+        - -0.410861216
+        - -0.099965114
+        - 0.790937652
+        quat_wxyz:
+        - 0.78314226
+        - 0.026300863
+        - -0.390863757
+        - 0.482930626
+      ARM_2:
+        xyz:
+        - 0.390290286
+        - -0.293474538
+        - 0.780771164
+        quat_wxyz:
+        - 0.787410131
+        - 0.222005328
+        - 0.562426258
+        - 0.119898388
+  - q:
+      ARM_1.joint1: 0.236738
+      ARM_1.joint2: -0.498987
+      ARM_1.joint3: 0.819493
+      ARM_1.joint4: 0.965571
+      ARM_1.joint5: 0.620434
+      ARM_1.joint6: 0.804332
+      ARM_1.joint7: -0.379705
+      ARM_2.joint1: 0.459663
+      ARM_2.joint2: 0.797677
+      ARM_2.joint3: 0.367968
+      ARM_2.joint4: -0.055715
+      ARM_2.joint5: -0.798598
+      ARM_2.joint6: -0.131656
+      ARM_2.joint7: 0.221774
+    flange:
+      ARM_1:
+        xyz:
+        - 0.455410314
+        - 0.461872896
+        - 0.678654948
+        quat_wxyz:
+        - 0.761708592
+        - 0.194769645
+        - 0.434887593
+        - 0.439018892
+      ARM_2:
+        xyz:
+        - -0.474371579
+        - -0.456258105
+        - 0.782624016
+        quat_wxyz:
+        - 0.924171007
+        - 0.149135213
+        - -0.325793743
+        - 0.132382306
+  - q:
+      ARM_1.joint1: 0.826022
+      ARM_1.joint2: 0.933213
+      ARM_1.joint3: -0.04598
+      ARM_1.joint4: 0.73062
+      ARM_1.joint5: -0.479015
+      ARM_1.joint6: 0.610056
+      ARM_1.joint7: 0.097399
+      ARM_2.joint1: -0.971917
+      ARM_2.joint2: 0.439409
+      ARM_2.joint3: -0.202353
+      ARM_2.joint4: 0.64969
+      ARM_2.joint5: 0.336306
+      ARM_2.joint6: -0.997714
+      ARM_2.joint7: -0.012844
+    flange:
+      ARM_1:
+        xyz:
+        - -0.305063798
+        - -0.074833545
+        - 0.835988216
+        quat_wxyz:
+        - 0.908722884
+        - 0.100663805
+        - -0.367132215
+        - 0.171182519
+      ARM_2:
+        xyz:
+        - 0.039914608
+        - -0.293440513
+        - 0.863990597
+        quat_wxyz:
+        - 0.77529101
+        - 0.276327403
+        - 0.483316404
+        - -0.298282196

@@ -1,0 +1,51 @@
+<mujoco model="flexiv_ft_sensor">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <compiler angle="radian" meshdir="assets" autolimits="true" inertiafromgeom="false" balanceinertia="true"/>
+  <option integrator="implicitfast"/>
+  <default>
+    <default class="flexiv_ft_sensor">
+      <site size="0.005" group="4"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" contype="0" conaffinity="1"/>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="material_0" rgba="0.487364 0.487364 0.527718 1" specular="0.600013" shininess="0.015686281"/>
+    <material name="material_1" rgba="0.969921 0.969921 0.969921 1"/>
+    <mesh name="FT-Sensor_visual_proximal_proximal_scaled0" file="FT-Sensor/visual/proximal/proximal.obj"
+      scale="1 1 1"/>
+    <mesh name="FT-Sensor_collision_proximal_scaled0" file="FT-Sensor/collision/proximal.stl" scale="1 1 1"/>
+    <mesh name="FT-Sensor_visual_distal_distal" file="FT-Sensor/visual/distal/distal.obj"/>
+    <mesh name="FT-Sensor_collision_distal" file="FT-Sensor/collision/distal.stl"/>
+  </asset>
+  <worldbody>
+    <body name="ft_sensor_base_link" childclass="flexiv_ft_sensor">
+      <inertial mass="0.0001" pos="0 0 0" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+      <body name="link7_proximal" pos="0 0 -0.016">
+        <inertial mass="0.2485" pos="0 0 0.0148" fullinertia="0.000149 0.000149 0.000282 0 0 0"/>
+        <geom class="visual" mesh="FT-Sensor_visual_proximal_proximal_scaled0" material="material_0"/>
+        <geom class="collision" quat="0.707105482511 -0.707108079859 0 0" mesh="FT-Sensor_collision_proximal_scaled0"/>
+        <body name="link7_distal" pos="0 0 0.0235">
+          <inertial mass="0.249" pos="0 0 0.0085" fullinertia="0.000105 0.000105 0.000181 0 0 0"/>
+          <geom class="visual" mesh="FT-Sensor_visual_distal_distal" material="material_0"/>
+          <geom class="visual" type="cylinder" size="0.039 0.002" material="material_1"/>
+          <geom class="collision" quat="0.707105482511 -0.707108079859 0 0" mesh="FT-Sensor_collision_distal"/>
+          <site name="link7_ft_sensor"/>
+          <body name="flange" pos="0 0 0.0285">
+            <inertial mass="0.0001" pos="0 0 0" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
+            <site name="attachment_site"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator/>
+  <sensor>
+    <force name="link7_ft_sensor_force" site="link7_ft_sensor"/>
+    <torque name="link7_ft_sensor_torque" site="link7_ft_sensor"/>
+  </sensor>
+</mujoco>

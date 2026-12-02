@@ -1,0 +1,85 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "proximal" (
+        prepend references = @./geometries.usd@</Geometries/proximal>
+    )
+    {
+        over "proximal" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/proximal/VisualMaterials/robot>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "robot" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/robot>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "shell" (
+        prepend references = @./geometries.usd@</Geometries/shell>
+    )
+    {
+        over "shell" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/shell/VisualMaterials/robot_1>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "robot_1" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/robot>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "convex_mesh" (
+        prepend references = @./geometries.usd@</Geometries/convex_mesh>
+    )
+    {
+        over "convex_mesh" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "proximal_1" (
+        prepend references = @./geometries.usd@</Geometries/proximal_1>
+    )
+    {
+        over "proximal_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+

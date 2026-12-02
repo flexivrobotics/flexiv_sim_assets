@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<robot name="FT-Sensor">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <joint name="ft_sensor_base_link_to_link7_proximal" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 -0.016"/>
+    <parent link="ft_sensor_base_link"/>
+    <child link="link7_proximal"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="link7_ft_sensor" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.0235"/>
+    <parent link="link7_proximal"/>
+    <child link="link7_distal"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="link7_distal_to_flange" type="fixed">
+    <parent link="link7_distal"/>
+    <child link="flange"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0285"/>
+  </joint>
+  <link name="ft_sensor_base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="1E-4"/>
+      <inertia ixx="1E-7" ixy="0" ixz="0" iyy="1E-7" iyz="0" izz="1E-7"/>
+    </inertial>
+  </link>
+  <link name="link7_proximal">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0.0148"/>
+      <mass value="0.2485"/>
+      <inertia ixx="0.000149" ixy="0" ixz="0" iyy="0.000149" iyz="0" izz="0.000282"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/FT-Sensor/visual/proximal.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="-1.5708 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/FT-Sensor/collision/proximal.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="link7_distal">
+    <inertial>
+      <mass value="0.249"/>
+      <origin rpy="0 0 0" xyz="0 0 0.0085"/>
+      <inertia ixx="0.000105" ixy="0" ixz="0" iyy="0.000105" iyz="0" izz="0.000181"/>
+    </inertial>
+    <visual name="shell">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/FT-Sensor/visual/distal.obj"/>
+      </geometry>
+    </visual>
+    <visual name="ring">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.039" length="0.004"/>
+      </geometry>
+      <material name="ring_white"/>
+    </visual>
+    <collision name="convex_mesh">
+      <origin rpy="-1.5708 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/FT-Sensor/collision/distal.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="flange">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="1E-4"/>
+      <inertia ixx="1E-7" ixy="0" ixz="0" iyy="1E-7" iyz="0" izz="1E-7"/>
+    </inertial>
+  </link>
+  <material name="ring_white">
+    <color rgba="0.969921 0.969921 0.969921 1"/>
+  </material>
+</robot>

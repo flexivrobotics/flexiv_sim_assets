@@ -1,0 +1,5 @@
+# Binary model files: no line-ending conversion, no text diffs
+*.usd binary
+*.stl binary
+*.STL binary
+*.png binary

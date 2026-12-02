@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<robot name="MICO-Head">
+  <!-- Generated from Flexiv's robot model data. Do not edit. -->
+  <link name="base_link">
+    <inertial>
+      <mass value="0"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <link name="neck_link">
+    <inertial>
+      <origin xyz="0.00086711 -0.00028073 0.046211" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.002" ixy="0.000" ixz="0.000" iyy="0.002" iyz="0.000" izz="0.0001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/MICO-Head/visual/neck_link.obj"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.28235 0.58824 0.7451 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/MICO-Head/collision/neck_link.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_link">
+    <inertial>
+      <origin xyz="0.059677 1.0703E-06 0.017334" rpy="0 0 0"/>
+      <mass value="2.6"/>
+      <inertia ixx="0.008" ixy="0.000" ixz="0.000" iyy="0.005" iyz="0.000" izz="0.012"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/MICO-Head/visual/head_link.obj"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.92941 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/MICO-Head/collision/head_link.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="neck_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="neck_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.054323" upper="3.054323" effort="10" velocity="3.14159" acceleration="12.5664" jerk="100.5309"/>
+  </joint>
+  <joint name="head_joint" type="fixed">
+    <origin xyz="0 0 0.0726" rpy="0 0 0"/>
+    <parent link="neck_link"/>
+    <child link="head_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.53075" upper="0.349066" effort="10" velocity="3.14159" acceleration="12.5664" jerk="100.5309"/>
+  </joint>
+</robot>

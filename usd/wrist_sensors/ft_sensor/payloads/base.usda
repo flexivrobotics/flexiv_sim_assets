@@ -1,0 +1,138 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "ft_sensor"
+    doc = """Generated from Composed Stage of root layer wrist_sensors/ft_sensor/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "ft_sensor" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "ft_sensor"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.049, -0.049, -0.018), (0.049, 0.049, 0.036), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.049019724, -0.049251556, -0.017906219), (0.049490973, 0.049092147, 0.036067873)]
+
+    def Scope "Materials"
+    {
+        def Material "ring_white" (
+            instanceable = true
+            prepend references = @./materials.usda@</Materials/ring_white>
+        )
+        {
+        }
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "ft_sensor_base_link"
+        {
+            def Xform "link7_proximal"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, -0.016, 1) )
+                double3 xformOp:translate = (0, 0, -0.016)
+                uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                def Xform "proximal" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/proximal>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "link7_distal"
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.0075, 1) )
+                    double3 xformOp:translate = (0, 0, 0.0235)
+                    uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+
+                    def Xform "shell" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/shell>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Cylinder "ring" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        uniform token axis = "Z"
+                        float3[] extent = [(-0.039, -0.039, -0.002), (0.039, 0.039, 0.002)]
+                        double height = 0.004
+                        rel material:binding = </ft_sensor/Materials/ring_white>
+                        double radius = 0.039
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "convex_mesh" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/convex_mesh>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "flange"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.036000000000000004, 1) )
+                        double3 xformOp:translate = (0, 0, 0.0285)
+                        uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+                    }
+                }
+
+                def Xform "proximal_1" (
+                    displayName = "proximal"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/proximal_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+

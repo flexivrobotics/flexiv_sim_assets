@@ -1,0 +1,130 @@
+#usda 1.0
+(
+    defaultPrim = "aico2_10"
+    subLayers = [
+        @./physics.usda@
+    ]
+)
+
+over "aico2_10" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+
+    over "Physics"
+    {
+        over "body_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 4.709890842437744
+        }
+
+        over "body_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 27.08584976196289
+        }
+
+        over "left_arm_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.7699999809265137
+        }
+
+        over "left_arm_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.7699999809265137
+        }
+
+        over "left_arm_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.774930000305176
+        }
+
+        over "left_arm_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.774930000305176
+        }
+
+        over "left_arm_joint5" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "left_arm_joint6" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "left_arm_joint7" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "right_arm_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.7699999809265137
+        }
+
+        over "right_arm_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.7699999809265137
+        }
+
+        over "right_arm_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.774930000305176
+        }
+
+        over "right_arm_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 2.774930000305176
+        }
+
+        over "right_arm_joint5" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "right_arm_joint6" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+
+        over "right_arm_joint7" (
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.5372999906539917
+        }
+    }
+}
+

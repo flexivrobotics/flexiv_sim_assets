@@ -184,16 +184,30 @@ def find_urdf(name, repo_dir=REPO_DIR):
     raise FileNotFoundError(f"No URDF of {name} in {urdf_dir}.")
 
 
+class UrdfError(ValueError):
+    """A URDF that is not valid XML."""
+
+
+def _parse_urdf(name, repo_dir=REPO_DIR):
+    """The root element of a robot's URDF. Raises UrdfError, naming the file,
+    if it is not valid XML."""
+    path = find_urdf(name, repo_dir)
+    try:
+        return ET.parse(path).getroot()
+    except ET.ParseError as e:
+        raise UrdfError(f"Cannot read {path}: {e}.") from e
+
+
 def _urdf_names(name, repo_dir=REPO_DIR):
     """The names of the links and of the joints of a robot's URDF."""
-    root = ET.parse(find_urdf(name, repo_dir)).getroot()
+    root = _parse_urdf(name, repo_dir)
     return ({link.get("name") for link in root.findall("link")},
             {joint.get("name") for joint in root.findall("joint")})
 
 
 def _parent_links(name, repo_dir=REPO_DIR):
     """The links of a robot's URDF that other links hang from."""
-    root = ET.parse(find_urdf(name, repo_dir)).getroot()
+    root = _parse_urdf(name, repo_dir)
     return {joint.find("parent").get("link") for joint in root.findall("joint")}
 
 
@@ -209,15 +223,23 @@ def robots(repo_dir=REPO_DIR):
     return names
 
 
+def _check_model(kind, model):
+    """Raises ValueError if a model is not of a kind."""
+    if model not in KINDS[kind]:
+        raise ValueError(f"Unknown {kind[:-1].replace('_', ' ')} {model}; known: {', '.join(KINDS[kind])}.")
+
+
 def fits(kind, model, repo_dir=REPO_DIR):
     """Which robots of a repo a model of a kind fits, and where: {robot:
-    {mount name: Mount}}. Raises ValueError for an unknown model."""
-    table = KINDS[kind]
-    if model not in table:
-        raise ValueError(f"Unknown {kind[:-1].replace('_', ' ')} {model}; known: {', '.join(table)}.")
+    {mount name: Mount}}. A robot whose URDF is not valid XML fits nothing;
+    adding a model to it says why. Raises ValueError for an unknown model."""
+    _check_model(kind, model)
     found = {}
     for robot in robots(repo_dir):
-        mounts = table[model](robot, repo_dir)
+        try:
+            mounts = _mounts_on(kind, robot, model, repo_dir)
+        except UrdfError:
+            continue
         if mounts:
             found[robot] = mounts
     return found
@@ -265,18 +287,34 @@ def output_path(fmt, robot, model, output_dir=None, repo_dir=REPO_DIR):
 
 def _mounts_on(kind, robot, model, repo_dir=REPO_DIR):
     """The mounts a model of a kind has on a robot, from the robot's URDF; none
-    where it does not fit."""
+    where it does not fit. Raises ValueError for an unknown model."""
+    _check_model(kind, model)
     return KINDS[kind][model](robot, repo_dir)
+
+
+def has_one_arm(kind, robot, model, repo_dir=REPO_DIR):
+    """Whether a model of a kind fits a robot on a single arm, where --arm
+    has no arm to pick. False for an unknown model, a robot without a readable
+    URDF or one the model does not fit: adding the model says why."""
+    try:
+        return list(_mounts_on(kind, robot, model, repo_dir)) == [ARM]
+    except (ValueError, FileNotFoundError):
+        return False
 
 
 def mounts_for(kind, robot, model, names=None, repo_dir=REPO_DIR):
     """The mounts of a model of a kind on a robot, all of them or those
     named. Raises ValueError if it does not fit the robot there, or a mount
     already carries a model."""
-    fitting = fits(kind, model, repo_dir)
-    available = _mounts_on(kind, robot, model, repo_dir)
+    # Which robots it fits only when it does not fit this one: that reads
+    # every robot's URDF
+    try:
+        available = _mounts_on(kind, robot, model, repo_dir)
+    except FileNotFoundError:
+        raise ValueError(f"No robot {robot} in {os.path.join(repo_dir, 'urdf')}; {model} fits: "
+                         f"{', '.join(fits(kind, model, repo_dir))}.") from None
     if not available:
-        raise ValueError(_misfit(kind, robot, model, fitting, repo_dir))
+        raise ValueError(_misfit(kind, robot, model, fits(kind, model, repo_dir), repo_dir))
     # A mount takes one model: without names, the free ones
     parents = _parent_links(robot, repo_dir)
     if names:
@@ -310,8 +348,14 @@ def removed_links(kind, mounts):
 
 
 def models_for(kind, robot, repo_dir=REPO_DIR):
-    """The models of a kind that fit a robot, in the table's order."""
-    return [model for model in KINDS[kind] if robot in fits(kind, model, repo_dir)]
+    """The models of a kind that fit a robot, in the table's order, from the
+    robot's URDF, so a robot these scripts wrote with a model has them too;
+    none for a robot without a URDF."""
+    try:
+        find_urdf(robot, repo_dir)
+    except FileNotFoundError:
+        return []
+    return [model for model in KINDS[kind] if _mounts_on(kind, robot, model, repo_dir)]
 
 
 def attach(kind, robot, model, formats=FORMATS, mount_names=None, output_dir=None, repo_dir=REPO_DIR):

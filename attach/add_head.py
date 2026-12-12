@@ -35,7 +35,11 @@ def main(argv=None):
         return 0
     if not args.robot:
         parser.error("give a robot, or --list")
-    heads = attach_common.models_for(KIND, args.robot, args.repo_dir)
+    try:
+        heads = attach_common.models_for(KIND, args.robot, args.repo_dir)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     if not heads:
         fits = sorted({robot for head in attach_common.HEADS
                        for robot in attach_common.fits(KIND, head, args.repo_dir)})

@@ -71,6 +71,8 @@ usd/<robot>/payloads/             its layers, with the geometry embedded
 mjcf/flexiv_<robot>/              MuJoCo model, self-contained:
   flexiv_<robot>.xml                the robot
   scene.xml                         the robot on a floor, with lights
+  README.md                         its joints and sensors, the minimum MuJoCo, and how it was made
+  CHANGELOG.md, LICENSE             as MuJoCo Menagerie has them in each model's folder
   assets/                           its meshes
 urdf/<Robot>.urdf                 URDF
 meshes/<Robot>/                   visual and collision meshes of the URDF

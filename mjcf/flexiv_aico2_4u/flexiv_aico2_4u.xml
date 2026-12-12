@@ -18,77 +18,77 @@
     <material name="material_1" rgba="0.969921 0.969921 0.969921 1" specular="0.072304" shininess="0.092156872"/>
     <material name="material_2" rgba="0.487364 0.487364 0.527718 1" specular="0.600013" shininess="0.015686281"/>
     <material name="material_3" rgba="0.969921 0.969921 0.969921 1"/>
-    <mesh name="AICO2-4U_visual_base_link_base_link" file="AICO2-4U/visual/base_link/base_link.obj"/>
-    <mesh name="AICO2-4U_collision_base_link" file="AICO2-4U/collision/base_link.stl"/>
-    <mesh name="AICO2-4U_visual_link1_link1" file="AICO2-4U/visual/link1/link1.obj"/>
-    <mesh name="AICO2-4U_collision_link1" file="AICO2-4U/collision/link1.stl"/>
-    <mesh name="AICO2-4U_visual_link2_link2" file="AICO2-4U/visual/link2/link2.obj"/>
-    <mesh name="AICO2-4U_collision_link2" file="AICO2-4U/collision/link2.stl"/>
-    <mesh name="Rizon-4_visual_link1_link1_0" file="Rizon-4/visual/link1/link1_0.obj"/>
-    <mesh name="Rizon-4_visual_link1_link1_1" file="Rizon-4/visual/link1/link1_1.obj"/>
-    <mesh name="Rizon-4_collision_link1" file="Rizon-4/collision/link1.stl"/>
-    <mesh name="Rizon-4_visual_link2_link2_0" file="Rizon-4/visual/link2/link2_0.obj"/>
-    <mesh name="Rizon-4_visual_link2_link2_1" file="Rizon-4/visual/link2/link2_1.obj"/>
-    <mesh name="Rizon-4_collision_link2" file="Rizon-4/collision/link2.stl"/>
-    <mesh name="Rizon-4_visual_link3_link3_0" file="Rizon-4/visual/link3/link3_0.obj"/>
-    <mesh name="Rizon-4_visual_link3_link3_1" file="Rizon-4/visual/link3/link3_1.obj"/>
-    <mesh name="Rizon-4_collision_link3" file="Rizon-4/collision/link3.stl"/>
-    <mesh name="Rizon-4_visual_link4_link4_0" file="Rizon-4/visual/link4/link4_0.obj"/>
-    <mesh name="Rizon-4_visual_link4_link4_1" file="Rizon-4/visual/link4/link4_1.obj"/>
-    <mesh name="Rizon-4_collision_link4" file="Rizon-4/collision/link4.stl"/>
-    <mesh name="Rizon-4_visual_link5_link5_0" file="Rizon-4/visual/link5/link5_0.obj"/>
-    <mesh name="Rizon-4_visual_link5_link5_1" file="Rizon-4/visual/link5/link5_1.obj"/>
-    <mesh name="Rizon-4_collision_link5" file="Rizon-4/collision/link5.stl"/>
-    <mesh name="Rizon-4_visual_link6_link6_0" file="Rizon-4/visual/link6/link6_0.obj"/>
-    <mesh name="Rizon-4_visual_link6_link6_1" file="Rizon-4/visual/link6/link6_1.obj"/>
-    <mesh name="Rizon-4_collision_link6" file="Rizon-4/collision/link6.stl"/>
-    <mesh name="Rizon-4_visual_link7_link7" file="Rizon-4/visual/link7/link7.obj"/>
-    <mesh name="Rizon-4_collision_link7" file="Rizon-4/collision/link7.stl"/>
-    <mesh name="Rizon-4_visual_link3r_link3r_0" file="Rizon-4/visual/link3r/link3r_0.obj"/>
-    <mesh name="Rizon-4_visual_link3r_link3r_1" file="Rizon-4/visual/link3r/link3r_1.obj"/>
-    <mesh name="Rizon-4_collision_link3r" file="Rizon-4/collision/link3r.stl"/>
-    <mesh name="Rizon-4_visual_link4r_link4r_0" file="Rizon-4/visual/link4r/link4r_0.obj"/>
-    <mesh name="Rizon-4_visual_link4r_link4r_1" file="Rizon-4/visual/link4r/link4r_1.obj"/>
-    <mesh name="Rizon-4_collision_link4r" file="Rizon-4/collision/link4r.stl"/>
-    <mesh name="Rizon-4_visual_link6r_link6r_0" file="Rizon-4/visual/link6r/link6r_0.obj"/>
-    <mesh name="Rizon-4_visual_link6r_link6r_1" file="Rizon-4/visual/link6r/link6r_1.obj"/>
-    <mesh name="Rizon-4_collision_link6r" file="Rizon-4/collision/link6r.stl"/>
+    <mesh name="AICO2-4U_visual_base_link" file="AICO2-4U_visual_base_link.obj"/>
+    <mesh name="AICO2-4U_collision_base_link" file="AICO2-4U_collision_base_link.stl"/>
+    <mesh name="AICO2-4U_visual_link1" file="AICO2-4U_visual_link1.obj"/>
+    <mesh name="AICO2-4U_collision_link1" file="AICO2-4U_collision_link1.stl"/>
+    <mesh name="AICO2-4U_visual_link2" file="AICO2-4U_visual_link2.obj"/>
+    <mesh name="AICO2-4U_collision_link2" file="AICO2-4U_collision_link2.stl"/>
+    <mesh name="Rizon-4_visual_link1_0" file="Rizon-4_visual_link1_0.obj"/>
+    <mesh name="Rizon-4_visual_link1_1" file="Rizon-4_visual_link1_1.obj"/>
+    <mesh name="Rizon-4_collision_link1" file="Rizon-4_collision_link1.stl"/>
+    <mesh name="Rizon-4_visual_link2_0" file="Rizon-4_visual_link2_0.obj"/>
+    <mesh name="Rizon-4_visual_link2_1" file="Rizon-4_visual_link2_1.obj"/>
+    <mesh name="Rizon-4_collision_link2" file="Rizon-4_collision_link2.stl"/>
+    <mesh name="Rizon-4_visual_link3_0" file="Rizon-4_visual_link3_0.obj"/>
+    <mesh name="Rizon-4_visual_link3_1" file="Rizon-4_visual_link3_1.obj"/>
+    <mesh name="Rizon-4_collision_link3" file="Rizon-4_collision_link3.stl"/>
+    <mesh name="Rizon-4_visual_link4_0" file="Rizon-4_visual_link4_0.obj"/>
+    <mesh name="Rizon-4_visual_link4_1" file="Rizon-4_visual_link4_1.obj"/>
+    <mesh name="Rizon-4_collision_link4" file="Rizon-4_collision_link4.stl"/>
+    <mesh name="Rizon-4_visual_link5_0" file="Rizon-4_visual_link5_0.obj"/>
+    <mesh name="Rizon-4_visual_link5_1" file="Rizon-4_visual_link5_1.obj"/>
+    <mesh name="Rizon-4_collision_link5" file="Rizon-4_collision_link5.stl"/>
+    <mesh name="Rizon-4_visual_link6_0" file="Rizon-4_visual_link6_0.obj"/>
+    <mesh name="Rizon-4_visual_link6_1" file="Rizon-4_visual_link6_1.obj"/>
+    <mesh name="Rizon-4_collision_link6" file="Rizon-4_collision_link6.stl"/>
+    <mesh name="Rizon-4_visual_link7" file="Rizon-4_visual_link7.obj"/>
+    <mesh name="Rizon-4_collision_link7" file="Rizon-4_collision_link7.stl"/>
+    <mesh name="Rizon-4_visual_link3r_0" file="Rizon-4_visual_link3r_0.obj"/>
+    <mesh name="Rizon-4_visual_link3r_1" file="Rizon-4_visual_link3r_1.obj"/>
+    <mesh name="Rizon-4_collision_link3r" file="Rizon-4_collision_link3r.stl"/>
+    <mesh name="Rizon-4_visual_link4r_0" file="Rizon-4_visual_link4r_0.obj"/>
+    <mesh name="Rizon-4_visual_link4r_1" file="Rizon-4_visual_link4r_1.obj"/>
+    <mesh name="Rizon-4_collision_link4r" file="Rizon-4_collision_link4r.stl"/>
+    <mesh name="Rizon-4_visual_link6r_0" file="Rizon-4_visual_link6r_0.obj"/>
+    <mesh name="Rizon-4_visual_link6r_1" file="Rizon-4_visual_link6r_1.obj"/>
+    <mesh name="Rizon-4_collision_link6r" file="Rizon-4_collision_link6r.stl"/>
   </asset>
   <worldbody>
     <body name="body_base_link" childclass="flexiv_aico2_4u">
       <inertial mass="267.34" pos="-0.0022456 -1.6447e-05 0.25247"
         fullinertia="10.41 18.054 27.68 -0.011382 0.029158 0.00033803"/>
-      <geom class="visual" mesh="AICO2-4U_visual_base_link_base_link" material="material_0"/>
+      <geom class="visual" mesh="AICO2-4U_visual_base_link" material="material_0"/>
       <geom class="collision" mesh="AICO2-4U_collision_base_link"/>
       <body name="body_link1" pos="0 0 0.835">
         <inertial mass="72.405" pos="-0.0062059 -4.2543e-08 -0.14383"
           fullinertia="2.8162 2.4661 1.8658 4.8031e-07 0.018359 6.2025e-07"/>
         <joint name="body_joint1" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="5.2153052"
           actuatorfrcrange="-413 413"/>
-        <geom class="visual" mesh="AICO2-4U_visual_link1_link1" material="material_0"/>
+        <geom class="visual" mesh="AICO2-4U_visual_link1" material="material_0"/>
         <geom class="collision" mesh="AICO2-4U_collision_link1"/>
         <body name="body_link2" pos="0 0 0.091">
           <inertial mass="52.478" pos="-0.060344 4.7802e-06 0.18799"
             fullinertia="1.3899 0.88809 0.98855 -1.9561e-06 -0.065439 -3.1751e-05"/>
           <joint name="body_joint2" type="hinge" axis="0 1 0" range="0 1.5708" armature="4.7098908"
             actuatorfrcrange="-1032 1032"/>
-          <geom class="visual" mesh="AICO2-4U_visual_link2_link2" material="material_0"/>
+          <geom class="visual" mesh="AICO2-4U_visual_link2" material="material_0"/>
           <geom class="collision" mesh="AICO2-4U_collision_link2"/>
           <body name="left_arm_link1" pos="0 0.172101752378 0.303601349789"
             quat="7.31407030552e-17 -1.65693580963e-17 0.382684280765 0.923879181092">
             <inertial mass="3.85" pos="0.0002 0.004 0.1451" fullinertia="0.0308 0.0307 0.0077 0 -0.0001 0.0012"/>
             <joint name="left_arm_joint1" type="hinge" axis="0 0 1" range="-2.8798 2.8798" armature="3.169792"
               actuatorfrcrange="-123 123"/>
-            <geom class="visual" mesh="Rizon-4_visual_link1_link1_0" material="material_1"/>
-            <geom class="visual" mesh="Rizon-4_visual_link1_link1_1" material="material_2"/>
+            <geom class="visual" mesh="Rizon-4_visual_link1_0" material="material_1"/>
+            <geom class="visual" mesh="Rizon-4_visual_link1_1" material="material_2"/>
             <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.062 0.002" material="material_3"/>
             <geom class="collision" mesh="Rizon-4_collision_link1"/>
             <body name="left_arm_link2" pos="0 0.03 0.21">
               <inertial mass="2.904" pos="0 0.0356 0.0946" fullinertia="0.0255 0.0263 0.0039 0 0.0001 -0.0001"/>
               <joint name="left_arm_joint2" type="hinge" axis="0 1 0" range="-2.3562 2.3562" armature="3.169792"
                 actuatorfrcrange="-123 123"/>
-              <geom class="visual" mesh="Rizon-4_visual_link2_link2_0" material="material_2"/>
-              <geom class="visual" mesh="Rizon-4_visual_link2_link2_1" material="material_1"/>
+              <geom class="visual" mesh="Rizon-4_visual_link2_0" material="material_2"/>
+              <geom class="visual" mesh="Rizon-4_visual_link2_1" material="material_1"/>
               <geom class="visual" pos="0 -0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
                 size="0.062 0.002" material="material_3"/>
               <geom class="collision" mesh="Rizon-4_collision_link2"/>
@@ -97,8 +97,8 @@
                   fullinertia="0.0144 0.0139 0.0039 0.0001 -0.0015 -0.0006"/>
                 <joint name="left_arm_joint3" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="1.375488"
                   actuatorfrcrange="-64 64"/>
-                <geom class="visual" mesh="Rizon-4_visual_link3_link3_0" material="material_2"/>
-                <geom class="visual" mesh="Rizon-4_visual_link3_link3_1" material="material_1"/>
+                <geom class="visual" mesh="Rizon-4_visual_link3_0" material="material_2"/>
+                <geom class="visual" mesh="Rizon-4_visual_link3_1" material="material_1"/>
                 <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.051 0.002" material="material_3"/>
                 <geom class="collision" mesh="Rizon-4_collision_link3"/>
                 <body name="left_arm_link4" pos="-0.02 -0.03 0.19" quat="6.12323399574e-17 0 0 1">
@@ -106,8 +106,8 @@
                     fullinertia="0.0184 0.0188 0.0029 0.0001 -0.0016 -0.0012"/>
                   <joint name="left_arm_joint4" type="hinge" axis="0 1 0" range="-1.9548 2.7751" armature="1.375488"
                     actuatorfrcrange="-64 64"/>
-                  <geom class="visual" mesh="Rizon-4_visual_link4_link4_0" material="material_1"/>
-                  <geom class="visual" mesh="Rizon-4_visual_link4_link4_1" material="material_2"/>
+                  <geom class="visual" mesh="Rizon-4_visual_link4_0" material="material_1"/>
+                  <geom class="visual" mesh="Rizon-4_visual_link4_1" material="material_2"/>
                   <geom class="visual" pos="0 -0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
                     size="0.051 0.002" material="material_3"/>
                   <geom class="collision" mesh="Rizon-4_collision_link4"/>
@@ -115,8 +115,8 @@
                     <inertial mass="2.336" pos="0.0003 0.0024 0.1365" fullinertia="0.0144 0.0136 0.0036 0 0 0.0006"/>
                     <joint name="left_arm_joint5" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="0.134325"
                       actuatorfrcrange="-39 39"/>
-                    <geom class="visual" mesh="Rizon-4_visual_link5_link5_0" material="material_2"/>
-                    <geom class="visual" mesh="Rizon-4_visual_link5_link5_1" material="material_1"/>
+                    <geom class="visual" mesh="Rizon-4_visual_link5_0" material="material_2"/>
+                    <geom class="visual" mesh="Rizon-4_visual_link5_1" material="material_1"/>
                     <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.051 0.002" material="material_3"/>
                     <geom class="collision" mesh="Rizon-4_collision_link5"/>
                     <body name="left_arm_link6" pos="0 0.03 0.19">
@@ -124,8 +124,8 @@
                         fullinertia="0.0085 0.0089 0.0041 0.0004 0.0012 0.0018"/>
                       <joint name="left_arm_joint6" type="hinge" axis="0 1 0" range="-1.4835 4.6251" armature="0.134325"
                         actuatorfrcrange="-39 39"/>
-                      <geom class="visual" mesh="Rizon-4_visual_link6_link6_0" material="material_2"/>
-                      <geom class="visual" mesh="Rizon-4_visual_link6_link6_1" material="material_1"/>
+                      <geom class="visual" mesh="Rizon-4_visual_link6_0" material="material_2"/>
+                      <geom class="visual" mesh="Rizon-4_visual_link6_1" material="material_1"/>
                       <geom class="visual" pos="0 -0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
                         size="0.051 0.002" material="material_3"/>
                       <geom class="collision" mesh="Rizon-4_collision_link6"/>
@@ -134,7 +134,7 @@
                           fullinertia="0.000682 0.00068 0.000777 0 -2e-06 -4e-06"/>
                         <joint name="left_arm_joint7" type="hinge" axis="0 0 1" range="-3.0543 3.0543"
                           armature="0.134325" actuatorfrcrange="-39 39"/>
-                        <geom class="visual" mesh="Rizon-4_visual_link7_link7" material="material_2"/>
+                        <geom class="visual" mesh="Rizon-4_visual_link7" material="material_2"/>
                         <geom class="visual" pos="0 0 -0.0025" type="cylinder" size="0.051 0.002"
                           material="material_3"/>
                         <geom class="collision" mesh="Rizon-4_collision_link7"/>
@@ -156,20 +156,16 @@
             <inertial mass="3.673" pos="-0.0001 0.006 -0.1489" fullinertia="0.0276 0.0272 0.0077 0 0 -0.0017"/>
             <joint name="right_arm_joint1" type="hinge" axis="0 0 1" range="-2.8798 2.8798" armature="3.169792"
               actuatorfrcrange="-123 123"/>
-            <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link1_link1_0"
-              material="material_1"/>
-            <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link1_link1_1"
-              material="material_2"/>
+            <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link1_0" material="material_1"/>
+            <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link1_1" material="material_2"/>
             <geom class="visual" pos="0 0 0.0025" type="cylinder" size="0.062 0.002" material="material_3"/>
             <geom class="collision" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_collision_link1"/>
             <body name="right_arm_link2" pos="0 0.03 -0.21" quat="6.12323399574e-17 0 0 1">
               <inertial mass="2.734" pos="0.0002 -0.0362 -0.0979" fullinertia="0.0234 0.0243 0.0036 0 0 -0.0003"/>
               <joint name="right_arm_joint2" type="hinge" axis="0 1 0" range="-2.3562 2.3562" armature="3.169792"
                 actuatorfrcrange="-123 123"/>
-              <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link2_link2_0"
-                material="material_2"/>
-              <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link2_link2_1"
-                material="material_1"/>
+              <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link2_0" material="material_2"/>
+              <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link2_1" material="material_1"/>
               <geom class="visual" pos="0 0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
                 size="0.062 0.002" material="material_3"/>
               <geom class="collision" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_collision_link2"/>
@@ -178,9 +174,9 @@
                   fullinertia="0.0141 0.0137 0.0038 0.0001 0.0014 0.0007"/>
                 <joint name="right_arm_joint3" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="1.375488"
                   actuatorfrcrange="-64 64"/>
-                <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link3r_link3r_0"
+                <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link3r_0"
                   material="material_2"/>
-                <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link3r_link3r_1"
+                <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link3r_1"
                   material="material_1"/>
                 <geom class="visual" pos="0 0 0.0025" type="cylinder" size="0.051 0.002" material="material_3"/>
                 <geom class="collision" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_collision_link3r"/>
@@ -189,9 +185,9 @@
                     fullinertia="0.0184 0.0188 0.003 0.0001 -0.0016 -0.0012"/>
                   <joint name="right_arm_joint4" type="hinge" axis="0 1 0" range="-1.9548 2.7751" armature="1.375488"
                     actuatorfrcrange="-64 64"/>
-                  <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link4r_link4r_0"
+                  <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link4r_0"
                     material="material_1"/>
-                  <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link4r_link4r_1"
+                  <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link4r_1"
                     material="material_2"/>
                   <geom class="visual" pos="0 0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
                     size="0.051 0.002" material="material_3"/>
@@ -200,9 +196,9 @@
                     <inertial mass="2.363" pos="0.0002 0.0032 -0.1328" fullinertia="0.014 0.0134 0.0036 0 0 -0.0007"/>
                     <joint name="right_arm_joint5" type="hinge" axis="0 0 1" range="-3.0543 3.0543" armature="0.134325"
                       actuatorfrcrange="-39 39"/>
-                    <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link5_link5_0"
+                    <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link5_0"
                       material="material_2"/>
-                    <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link5_link5_1"
+                    <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link5_1"
                       material="material_1"/>
                     <geom class="visual" pos="0 0 0.0025" type="cylinder" size="0.051 0.002" material="material_3"/>
                     <geom class="collision" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_collision_link5"/>
@@ -211,9 +207,9 @@
                         fullinertia="0.0085 0.0088 0.0039 0.0004 0.0011 0.0019"/>
                       <joint name="right_arm_joint6" type="hinge" axis="0 1 0" range="-1.4835 4.6251"
                         armature="0.134325" actuatorfrcrange="-39 39"/>
-                      <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link6r_link6r_0"
+                      <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link6r_0"
                         material="material_2"/>
-                      <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link6r_link6r_1"
+                      <geom class="visual" quat="6.12323399574e-17 0 1 0" mesh="Rizon-4_visual_link6r_1"
                         material="material_1"/>
                       <geom class="visual" pos="0 0.0025 0" quat="0.70710679066 0.707106771713 0 0" type="cylinder"
                         size="0.051 0.002" material="material_3"/>
@@ -223,7 +219,7 @@
                           fullinertia="0.000585 0.000683 0.000777 0 1e-06 2e-06"/>
                         <joint name="right_arm_joint7" type="hinge" axis="0 0 1" range="-3.0543 3.0543"
                           armature="0.134325" actuatorfrcrange="-39 39"/>
-                        <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link7_link7"
+                        <geom class="visual" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_visual_link7"
                           material="material_2"/>
                         <geom class="visual" pos="0 0 0.0025" type="cylinder" size="0.051 0.002" material="material_3"/>
                         <geom class="collision" quat="6.12323399574e-17 1 0 0" mesh="Rizon-4_collision_link7"/>

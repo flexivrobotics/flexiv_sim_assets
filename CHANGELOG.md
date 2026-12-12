@@ -2,6 +2,16 @@
 
 Every release of flexiv_sim_assets, newest first.
 
+## v1.0.1
+
+The models are the same as in v1.0.0: no geometry, joint or parameter changed. Each MJCF folder is now in the form of [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), which the robots are submitted to.
+
+### Changed
+
+- MJCF: each model's meshes lie flat in `assets/`, each file named as its mesh in the MJCF, e.g. `assets/Rizon-4_collision_link1.stl` instead of `assets/Rizon-4/collision/link1.stl`.
+- MJCF: each model folder has a `CHANGELOG.md`, and a shorter README, which states the minimum MuJoCo, shows the model's picture and names the head or wrist sensor that fits the robot.
+- `attach/`: the scripts name a mistyped gripper or head, or a robot whose URDF they cannot read, instead of stopping with a traceback.
+
 ## v1.0.0
 
 This is the first release of flexiv_sim_assets, which publishes Flexiv's robot models for simulation in USD, MJCF and URDF.

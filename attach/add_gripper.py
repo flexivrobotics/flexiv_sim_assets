@@ -41,11 +41,7 @@ def main(argv=None):
         parser.error("give a robot, or --list")
     mount_names = None
     if args.arm:
-        try:
-            fits = attach_common.gripper_mounts(args.robot, args.repo_dir)
-        except FileNotFoundError:
-            fits = {}
-        if list(fits) == [attach_common.ARM]:
+        if attach_common.has_one_arm(KIND, args.robot, args.gripper, args.repo_dir):
             parser.error(f"{args.robot} has one arm: leave out --arm")
         mount_names = [args.arm]
     return attach_common.run(KIND, args, args.gripper, mount_names)

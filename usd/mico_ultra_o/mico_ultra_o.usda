@@ -7,7 +7,7 @@
                 string profile = "Robot-Body-Runnable"
                 string profile_version = "1.0.0"
                 dictionary validated_features = {
-                    dictionary "2026-12-02" = {
+                    dictionary "2026-12-03" = {
                         dictionary FET001_BASE_NEUTRAL = {
                             string dependencies = "[]"
                             bool passed = 1
@@ -47,7 +47,7 @@
         string creator = "URDF USD Converter v0.3.2"
         string license = "Apache-2.0"
         string source_file = "mico_ultra_o.urdf"
-        string usd_date_generated = "2026-12-02"
+        string usd_date_generated = "2026-12-03"
     }
     defaultPrim = "mico_ultra_o"
     kilogramsPerUnit = 1
